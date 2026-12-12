@@ -1,0 +1,20 @@
+{
+  "name": "commonquant-research",
+  "version": "1.0.0",
+  "description": "Read sourced market ideas, check the latest public discussions and screen companies using dated financial statements.",
+  "author": {
+    "name": "Replikate Labs Pte. Ltd.",
+    "email": "support@agent.commonquant.ai",
+    "url": "https://commonquant.ai"
+  },
+  "homepage": "https://commonquant.ai/connect",
+  "repository": "https://github.com/Replikate-Labs/commonquant-plugins",
+  "license": "Proprietary",
+  "keywords": [
+    "research",
+    "markets",
+    "stocks",
+    "financial-statements"
+  ],
+  "privacyPolicyUrl": "https://commonquant.ai/privacy"
+}

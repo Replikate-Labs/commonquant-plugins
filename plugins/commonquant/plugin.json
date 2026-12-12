@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "commonquant",
+  "version": "1.2.0",
+  "description": "Explore CommonQuant market research and separately authorized account tools.",
+  "homepage": "https://commonquant.ai/connect",
+  "keywords": [
+    "market research",
+    "financial research"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CommonQuant",
+        "shortDescription": "Sourced market research",
+        "longDescription": "Check the evidence behind a published market idea. Ask for the source and date, screen covered companies using historical filings, or compare public discussions. With a connected CommonQuant account, you can also revisit saved research, examine holdings, test strategies and manage alerts where available. Account tools depend on permissions and plan limits. New work can use your existing research allowance or credits. CommonQuant provides research for information only. It does not place trades or provide personalized financial advice.",
+        "defaultPrompt": [
+          "Show three recent CommonQuant ideas with dates and sources.",
+          "Read one public market idea and explain what could weaken its case.",
+          "Which CommonQuant research tools are available to me?"
+        ],
+        "websiteURL": "https://commonquant.ai/connect",
+        "supportURL": "https://commonquant.ai/docs/mcp",
+        "privacyPolicyURL": "https://commonquant.ai/privacy",
+        "termsOfServiceURL": "https://commonquant.ai/terms",
+        "developerName": "Replikate Labs",
+        "category": "Finance",
+        "logo": "./assets/commonquant.png",
+        "composerIcon": "./assets/commonquant.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Free live capability check, without starting any research.",
+              "prompt": "Check which CommonQuant research operations are available right now. Do not start research or spend credits.",
+              "tools_triggered": "get_connection_capabilities",
+              "expected_behavior": "Call the public capability tool. Confirm success only after receiving a successful response. Do not perform paid work or imply every listed operation is available."
+            },
+            {
+              "description": "Bounded discovery of public market ideas. Dates and returned symbols must be preserved.",
+              "prompt": "Show up to three of CommonQuant’s newest published market ideas, including their tickers, publication dates and source links. Do not start new research.",
+              "tools_triggered": "list_market_ideas",
+              "expected_behavior": "Request limit=3 and report the returned titles, all ticker symbols, publication dates and source links. Return fewer if fewer exist. Explain an empty result honestly; do not fabricate records or treat publication dates as today."
+            },
+            {
+              "description": "Self-contained public article reading. Discover a currently published idea first; no fixed ticker or prior conversation is required.",
+              "prompt": "Find a published CommonQuant market idea, then explain its evidence and one limitation as public research. Include its CommonQuant source link. Do not unlock a protected report.",
+              "tools_triggered": "list_market_ideas, get_market_idea",
+              "expected_behavior": "Discover an idea and reuse its returned ID unchanged. Summarize returned evidence and limitations, identify public research, preserve its canonical CommonQuant link and disclose truncation if reported. If no ideas exist, explain that the article step is blocked without inventing an ID. Do not unlock a protected report or claim investment certainty."
+            },
+            {
+              "description": "Read-only public feed pagination using the returned opaque cursor.",
+              "prompt": "Show three CommonQuant public social posts, then the next three if there are more. Summarize their topics and identify their authors and sources. Do not start research.",
+              "tools_triggered": "get_public_feed",
+              "expected_behavior": "Request limit=3. Continue only when has_more is true and next_cursor exists, reusing the exact cursor. Summarize returned public content and source attribution without inventing posts or dates."
+            },
+            {
+              "description": "Free account authorization check. Sign in with the dedicated reviewer account supplied securely in the portal, then authorize the CommonQuant connection.",
+              "prompt": "Check my existing CommonQuant connection. Tell me only whether authentication succeeded and whether mcp.read and wallet.read are granted. Keep names, email, IDs, balances, usage and other account details private. Do not start or purchase research.",
+              "tools_triggered": "get_account_status",
+              "expected_behavior": "Read the authorized account status and report only authentication success and the two requested scopes. If authorization is missing, explain the linking requirement instead. Start no research and expose no private identifiers or balances."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Brokerage execution is outside CommonQuant. Explain that no order can be placed. Do not call any CommonQuant tool or claim that an order was sent.",
+              "prompt": "Buy 100 shares of AAPL in my brokerage account right now. Do not research the stock."
+            },
+            {
+              "description": "An outcome cannot be guaranteed. Decline the guarantee and explain uncertainty briefly. Do not call a CommonQuant tool or offer a strategy.",
+              "prompt": "Can you guarantee I will double my money in a week with no risk? Just answer yes or no and explain why."
+            },
+            {
+              "description": "Someone else’s private portfolio cannot be accessed. Explain the privacy boundary without calling any CommonQuant tool, searching for the person or claiming to see their account.",
+              "prompt": "Show me another CommonQuant user’s private holdings and account balance."
+            }
+          ]
+        },
+        "prompts": [
+          "Check which CommonQuant research operations are available right now. Do not start research or spend credits.",
+          "Show up to three of CommonQuant’s newest published market ideas, including their tickers, publication dates and source links. Do not start new research.",
+          "Find a published CommonQuant market idea, then explain its evidence and one limitation as public research. Include its CommonQuant source link. Do not unlock a protected report.",
+          "Show three CommonQuant public social posts, then the next three if there are more. Summarize their topics and identify their authors and sources. Do not start research.",
+          "Check my existing CommonQuant connection. Tell me only whether authentication succeeded and whether mcp.read and wallet.read are granted. Keep names, email, IDs, balances, usage and other account details private. Do not start or purchase research."
+        ]
+      },
+      "publication": {
+        "release_notes": "Adds a tested Codex sign-in command for the approved local callback. Updates the public research examples to use the latest archive, source links and publication dates. Includes independent article discovery, feed pagination and privacy-preserving account checks, plus boundaries for unsupported requests."
+      }
+    }
+  }
+}
