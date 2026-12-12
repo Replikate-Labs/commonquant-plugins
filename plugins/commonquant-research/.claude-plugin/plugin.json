@@ -1,6 +1,7 @@
 {
   "name": "commonquant-research",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "displayName": "CommonQuant Research",
   "description": "Read sourced market ideas, check the latest public discussions and screen companies using dated financial statements.",
   "author": {
     "name": "Replikate Labs Pte. Ltd.",
@@ -16,5 +17,6 @@
     "stocks",
     "financial-statements"
   ],
+  "supportUrl": "https://commonquant.ai/docs/mcp",
   "privacyPolicyUrl": "https://commonquant.ai/privacy"
 }
