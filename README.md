@@ -4,7 +4,7 @@ Check a market idea against the original evidence. Ask for publication dates, li
 
 ## Claude Code · Public research
 
-The [CommonQuant Research plugin](./plugins/commonquant-research) adds a research skill and four read-only tools. No CommonQuant account or API key is needed.
+The [CommonQuant Research plugin](./plugins/commonquant-research) adds a research skill and four read-only tools. No CommonQuant account or API key is needed. Check that the address is `https://commonquant.ai/mcp/public`. Claude may mark this public server as unregistered because it uses a different address from the account connector. The public server rejects credentials.
 
 ```sh
 claude plugin marketplace add Replikate-Labs/commonquant-plugins
