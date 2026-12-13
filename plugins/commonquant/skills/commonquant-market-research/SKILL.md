@@ -6,12 +6,14 @@ description: Use CommonQuant to screen companies beyond saved research, explain 
 # CommonQuant market research
 
 Connect to the existing Streamable HTTP server at `https://commonquant.ai/mcp`.
-Limited public reads are available without a bearer token. Account tools require
-the user's separate CommonQuant authorization and the scopes each tool declares.
+Every tool, including a read of published research, requires a CommonQuant account
+(18+) and OAuth authorization for this server. Use the host's sign-in flow.
+If disconnected, stop and offer the setup guide at https://commonquant.ai/connect.
+Use only the scopes each tool declares.
 
 ## Public research
 
-1. Use `get_connection_capabilities` for questions about availability and limits and before starting new metered work. Plain public reads can call their tools directly.
+1. Use `get_connection_capabilities` for questions about availability and limits and before starting new metered work. After authorization, published research can be read directly.
    A registered tool is not evidence that an operation is currently available.
 2. For broader company discovery or a ranked ten beyond prior discussions, use
    `discover_market_opportunities`, not history or the publication feed. Check

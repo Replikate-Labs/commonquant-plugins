@@ -1,3 +1,7 @@
+# 1.3.0
+
+Every tool now requires sign-in, including reads of published research. Review permissions on CommonQuant, then ask your assistant for the date and source of a recent idea. The website keeps public articles and previews searchable.
+
 # 1.2.0
 
 Adds a tested Codex sign-in command for the approved local callback. Updates the public research examples to use the latest archive, source links and publication dates. Includes independent article discovery, feed pagination and privacy-preserving account checks, plus boundaries for unsupported requests.

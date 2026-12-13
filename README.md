@@ -4,7 +4,7 @@ Check a market idea against the original evidence. Ask for publication dates, li
 
 ## Claude Code · Public research
 
-The [CommonQuant Research plugin](./plugins/commonquant-research) adds a research skill and four read-only tools. No CommonQuant account or API key is needed. Check that the address is `https://commonquant.ai/mcp/public`. Claude may mark this public server as unregistered because it uses a different address from the account connector. The public server rejects credentials.
+The [CommonQuant Research plugin](./plugins/commonquant-research) adds a research skill and four read-only tools. Sign in with a free CommonQuant account (18+) and approve read-only access to published research. The address is `https://commonquant.ai/mcp/public`. This connection cannot spend credits, see balances or read your portfolio.
 
 ```sh
 claude plugin marketplace add Replikate-Labs/commonquant-plugins
@@ -12,11 +12,11 @@ claude plugin install commonquant-research@commonquant
 claude mcp list
 ```
 
-Restart Claude Code. Try “Read a recent CommonQuant market idea. Show its date, a source link and one limitation.” See the [public tool reference](https://commonquant.ai/docs/public-research-mcp.md). For personal research, use the [Claude connector](https://claude.ai/directory/commonquant).
+Restart Claude Code. Open `/mcp`, choose the CommonQuant server and authenticate in the browser. Keep port 40555 free while signing in. Earlier installations need to reconnect. Try “Read a recent CommonQuant market idea. Show its date, a source link and one limitation.” See the [public tool reference](https://commonquant.ai/docs/public-research-mcp.md). For personal research, use the [Claude connector](https://claude.ai/directory/commonquant).
 
 ## Codex · Connected research
 
-The [CommonQuant plugin](./plugins/commonquant) adds a research skill and connects to `https://commonquant.ai/mcp`. Use the approved local callback port for sign-in.
+The [CommonQuant plugin](./plugins/commonquant) requires a CommonQuant account (18+), adds a research skill and connects to `https://commonquant.ai/mcp`. Use the approved local callback port for sign-in.
 
 ```sh
 codex plugin marketplace add Replikate-Labs/commonquant-plugins

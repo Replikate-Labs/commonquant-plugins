@@ -8,7 +8,7 @@
     {
       "name": "commonquant-research",
       "source": "./plugins/commonquant-research",
-      "description": "Check a published market idea against its sources or compare the historical filings of growing companies.",
+      "description": "Sign in to CommonQuant to check a published market idea against its sources or compare historical filings.",
       "category": "finance"
     }
   ],

@@ -1,8 +1,20 @@
 # CommonQuant Research
 
-Use Claude to check a market story against the public evidence or compare companies using their historical financial statements. This plugin adds a research skill and a remote, read-only server. No CommonQuant login, payment details or access key is required.
+Use Claude to check a market story against the public evidence or compare companies using their historical financial statements. This plugin adds a research skill and a remote, read-only server. Sign in with a free CommonQuant account (18+).
 
-This public service is separate from the CommonQuant account connector. It rejects account credentials. Check the server address in Claude against the public tool reference on the CommonQuant site before you continue.
+## Install and connect
+
+In Claude Code, install the plugin with the following command.
+
+```text
+/plugin install commonquant-research --marketplace Replikate-Labs/commonquant-plugins
+```
+
+1. Restart Claude Code and open `/mcp`.
+2. Choose the CommonQuant Research server at `https://commonquant.ai/mcp/public` and authenticate. Keep local port 40555 free during sign-in.
+3. Sign in on CommonQuant and approve only `publications.read`. Return to Claude and try one question below.
+
+If you used an earlier installation, update it and reconnect. Never paste a password, code or token in chat. You can [review or revoke access](https://commonquant.ai/settings/connected-assistants) at any time.
 
 ## Try it
 
@@ -12,4 +24,8 @@ This public service is separate from the CommonQuant account connector. It rejec
 
 ## Access and privacy
 
-The server receives the tool inputs it needs, such as a result limit, sector or public idea ID. It uses the connecting IP address for short-lived rate limits. Where a daily limit applies, the service stores counters under a hash of the IP address until the next UTC day, with a minimum lifetime of one minute. Public posts can include an author’s display name. The research skill sends no data to other services. Do not send secrets or private financial information. The plugin cannot access your account, unlock reports, alter holdings, place trades or create alerts. Financial data may be incomplete or delayed. Treat results as research and check the original sources.
+CommonQuant verifies the authorization and uses your account identifier, permissions, request settings and network information for access checks and limits. Requests can include a sector, result limit or public idea ID. Public posts can include an author’s display name. Avoid sending private financial information.
+
+This connection can read published research. It cannot read your personal portfolio, view your balance, spend credits, unlock reports, change holdings, place trades or create alerts. Check the date and original sources. Financial figures can be incomplete or delayed.
+
+[Setup and support](https://commonquant.ai/connect/advanced) · [Privacy](https://commonquant.ai/privacy) · [Terms](https://commonquant.ai/terms)

@@ -3,7 +3,24 @@
   "mcpServers": {
     "commonquant": {
       "type": "streamable-http",
-      "url": "https://commonquant.ai/mcp"
+      "url": "https://commonquant.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp.read"
+            ],
+            "defaultScopes": [
+              "mcp.read",
+              "wallet.read"
+            ]
+          }
+        }
+      }
     }
   }
 }

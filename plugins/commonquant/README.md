@@ -1,6 +1,6 @@
 # CommonQuant
 
-Version **1.2.0** connects a compatible host to the CommonQuant research server at `https://commonquant.ai/mcp`. The skill helps an assistant find published ideas, cite the evidence and describe limitations. Additional tools can use the permissions you grant on CommonQuant.
+Version **1.3.0** connects a compatible host to the CommonQuant research server at `https://commonquant.ai/mcp`. Sign in with a CommonQuant account (18+) and authorize the connection before using any tool. The skill helps an assistant find published ideas, cite the evidence and describe limitations. Additional tools can use the permissions you grant on CommonQuant.
 
 ## Install in Codex
 
