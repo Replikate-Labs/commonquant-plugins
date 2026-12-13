@@ -1,3 +1,7 @@
+# 1.3.1
+
+Restores server discovery in Codex. Sign in on CommonQuant and approve the connection before using any tool. Your account permissions stay the same.
+
 # 1.3.0
 
 Every tool now requires sign-in, including reads of published research. Review permissions on CommonQuant, then ask your assistant for the date and source of a recent idea. The website keeps public articles and previews searchable.

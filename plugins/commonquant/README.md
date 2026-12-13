@@ -1,6 +1,6 @@
 # CommonQuant
 
-Version **1.3.0** connects a compatible host to the CommonQuant research server at `https://commonquant.ai/mcp`. Sign in with a CommonQuant account (18+) and authorize the connection before using any tool. The skill helps an assistant find published ideas, cite the evidence and describe limitations. Additional tools can use the permissions you grant on CommonQuant.
+Version **1.3.1** connects a compatible host to the CommonQuant research server at `https://commonquant.ai/mcp`. Sign in with a CommonQuant account (18+) and authorize the connection before using any tool. The skill helps an assistant find published ideas, cite the evidence and describe limitations. Additional tools can use the permissions you grant on CommonQuant.
 
 ## Install in Codex
 
@@ -12,6 +12,8 @@ codex plugin add commonquant@commonquant
 codex mcp login commonquant -c mcp_oauth_callback_port=40555
 codex mcp list
 ```
+
+Already installed the marketplace? Replace the first command with `codex plugin marketplace upgrade commonquant`, then run the remaining commands. If version 1.3.0 shows no server, updating to 1.3.1 restores it.
 
 Restart your session to load the skill. The login command pins the approved local callback port for this command. Keep that port available. If you previously added a standalone CommonQuant server, use one setup path at a time.
 
