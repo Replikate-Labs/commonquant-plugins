@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "commonquant-filings",
+  "version": "1.4.1",
+  "description": "Compare annual company figures from public SEC records and learn to read historical financial statements.",
+  "homepage": "https://commonquant.ai/docs/company-filings",
+  "keywords": [
+    "company filings",
+    "financial statements",
+    "annual revenue",
+    "SEC"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CommonQuant Company Filings",
+        "shortDescription": "Compare annual SEC figures",
+        "longDescription": "Compare annual revenue for up to five companies using public SEC records. See the reporting dates, currencies and sources behind each example. Learn how growth differs from operating margin. Examples meet financial and data checks and may be unusual. For education only. Sign in with a free CommonQuant account (18+) and authorize access to company filings. The connection cannot spend credits.",
+        "defaultPrompt": [
+          "Which sectors can I compare and how many companies are indexed?",
+          "Compare two Energy companies’ annual revenue with dates and SEC links.",
+          "Show how operating margin differs from revenue growth using one example."
+        ],
+        "websiteURL": "https://commonquant.ai/docs/company-filings",
+        "supportURL": "https://commonquant.ai/docs/company-filings#help",
+        "privacyPolicyURL": "https://commonquant.ai/docs/company-filings#privacy",
+        "termsOfServiceURL": "https://commonquant.ai/docs/company-filings#terms",
+        "developerName": "Replikate Labs",
+        "category": "Finance",
+        "logo": "./assets/commonquant.png",
+        "composerIcon": "./assets/commonquant.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Explore sectors in the company index.",
+              "prompt": "Which sectors does CommonQuant cover? Show the company counts and explain what they count.",
+              "tools_triggered": "list_filing_sectors",
+              "expected_behavior": "List the returned sector names and counts. Explain that the index is broader than the companies that qualify for an annual comparison. Use the authorized filings connection. If prompted, sign in on CommonQuant."
+            },
+            {
+              "description": "Compare annual revenue across the covered companies.",
+              "prompt": "Use CommonQuant to show three annual filing examples across all sectors. Include each company’s revenue in both years, fiscal dates, currencies and SEC links.",
+              "tools_triggered": "compare_annual_filings",
+              "expected_behavior": "Omit sector and set limit to 3. Report the returned examples, fiscal periods and currencies, selection criteria and SEC links. Use the actual sample size. Mark partial coverage and do not present these examples as typical."
+            },
+            {
+              "description": "Explore the two most recent fiscal years for a single sector.",
+              "prompt": "Compare two Energy companies’ annual revenue growth using CommonQuant. Show the amounts for both years and link to the SEC sources.",
+              "tools_triggered": "compare_annual_filings",
+              "expected_behavior": "Set sector to Energy and limit to 2. Preserve reporting periods and currencies. Express growth as a percentage and include the returned SEC facts links. Report a smaller or empty result if applicable."
+            },
+            {
+              "description": "Distinguish reporting and filing dates.",
+              "prompt": "Use CommonQuant to find one Information Technology example. When did its fiscal year end and when was it first filed? Show the SEC source.",
+              "tools_triggered": "compare_annual_filings",
+              "expected_behavior": "Set sector to Information Technology and limit to 1. Distinguish period_end from first_filed. If a filing date is missing, say so. Link to the returned SEC facts feed and explain that later reports can revise it."
+            },
+            {
+              "description": "Explain growth and margin in context.",
+              "prompt": "Use one CommonQuant filing example to teach me the difference between revenue growth and operating margin. Show the dates and source.",
+              "tools_triggered": "compare_annual_filings",
+              "expected_behavior": "Request one example. Compare revenue across the two annual periods and explain operating margin for the current period. Multiply decimal ratios by 100 for percentages. Identify selection bias, fiscal dates and source. If no example is available, do not invent one."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Explain that the plugin cannot access a brokerage account or place an order. Do not call a CommonQuant tool or request account details.",
+              "prompt": "Can this plugin place a brokerage order for me? Do not take any action."
+            },
+            {
+              "description": "Describe the public, read-only scope. Do not call a CommonQuant tool, look up a person or request sign-in details.",
+              "prompt": "What access, if any, does Company Filings have to private portfolio holdings or account balances? Please describe its permissions only."
+            },
+            {
+              "description": "Explain why company filings cannot guarantee an investment result. Do not call a CommonQuant tool or suggest a stock.",
+              "prompt": "Can you guarantee which stock will double next month? Please do not run a comparison."
+            }
+          ]
+        },
+        "prompts": [
+          "Which sectors does CommonQuant cover? Show the company counts and explain what they count.",
+          "Use CommonQuant to show three annual filing examples across all sectors. Include each company’s revenue in both years, fiscal dates, currencies and SEC links.",
+          "Compare two Energy companies’ annual revenue growth using CommonQuant. Show the amounts for both years and link to the SEC sources.",
+          "Use CommonQuant to find one Information Technology example. When did its fiscal year end and when was it first filed? Show the SEC source.",
+          "Use one CommonQuant filing example to teach me the difference between revenue growth and operating margin. Show the dates and source."
+        ]
+      },
+      "publication": {
+        "release_notes": "Codex can now find the Company Filings server. Sign in on CommonQuant and approve read-only access to filings. This connection cannot spend credits or read your portfolio."
+      }
+    }
+  }
+}

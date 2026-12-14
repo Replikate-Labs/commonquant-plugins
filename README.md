@@ -27,6 +27,23 @@ codex mcp list
 
 Review permissions on CommonQuant, then start a fresh Codex session. Try “Use CommonQuant to check my connection. Report only whether I’m signed in. Do not start research.” Keep the callback port free during sign-in. Use one installation per server to avoid duplicate tools.
 
+## Codex · Company Filings
+
+To compare annual figures from SEC records, choose [Company Filings](https://commonquant.ai/docs/company-filings). Use a free CommonQuant account (18+). This plugin can read filings only. It cannot see your portfolio or spend credits.
+
+If you already added the CommonQuant marketplace, run `codex plugin marketplace upgrade commonquant` in place of the first line. If the filings server already appears in `codex mcp list`, use that connection instead of installing another copy.
+
+```sh
+codex plugin marketplace add Replikate-Labs/commonquant-plugins
+codex plugin add commonquant-filings@commonquant
+codex mcp login commonquant-filings -c mcp_oauth_callback_port=40555 --scopes filings.read
+codex mcp list
+```
+
+Approve only `filings.read` on CommonQuant. Leave port 40555 free until sign-in finishes. Start a new session and ask “Which sectors can I compare?” Then try “Compare annual revenue for two Energy companies. Show fiscal years, currencies and SEC sources.”
+
+To remove this plugin, run `codex plugin remove commonquant-filings@commonquant`. You can also [revoke the connection](https://commonquant.ai/settings/connected-assistants).
+
 ## Privacy and controls
 
 Do not paste passwords, access keys or verification codes into chat. Account tools depend on the permissions you grant and your current plan. Starting new research may use your research allowance or credits. [Review or revoke account access](https://commonquant.ai/settings/connected-assistants).
