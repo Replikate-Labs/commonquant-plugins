@@ -8,7 +8,8 @@ Use your own assistant to check a published market idea, compare sources and tes
 | ChatGPT | [Custom MCP setup on the web](https://commonquant.ai/connect/setup?platform=chatgpt) or [import for a team](#chatgpt-workspaces) in eligible workspaces |
 | Codex CLI and ChatGPT desktop | [Account plugin](#codex--connected-research) or [Company Filings](#codex--company-filings) |
 | Claude Code | [Account plugin](#claude-code--connected-research) or [published research only](#claude-code--public-research) |
-| Hermes Agent, OpenClaw, other agents and CLI | [Install and sign in](./plugins/commonquant-agent) |
+| Hermes Agent | [Connect with device sign-in](#hermes-agent) |
+| OpenClaw, other agents and CLI | [Install and sign in](./plugins/commonquant-agent) |
 | Other MCP clients | Search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/ai.commonquant%2Fstock-research/versions/latest) for `ai.commonquant/stock-research`, or use `https://commonquant.ai/mcp` with Streamable HTTP and OAuth. |
 | Already connected | [Add just the trading sandbox or research skill](#standalone-agent-skills) |
 
@@ -32,9 +33,12 @@ The [CommonQuant Research plugin](./plugins/commonquant-research) adds a researc
 
 ```sh
 claude plugin install commonquant-research --marketplace Replikate-Labs/commonquant-plugins
+claude mcp add --scope user --transport http --callback-port 40555 commonquant-public https://commonquant.ai/mcp/public
 ```
 
-Restart Claude Code. Open `/mcp`, choose the CommonQuant server and authenticate in the browser. Keep port 40555 free while signing in. Earlier installations need to reconnect. Try “Read a recent CommonQuant market idea. Show its date, a source link and one limitation.” See the [public tool reference](https://commonquant.ai/docs/public-research-mcp.md). For personal research, use the [Claude connector](https://claude.ai/directory/commonquant).
+The second command sets the [fixed sign-in port](https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port) for Claude Code on this computer. Claude Code uses this user setting for the same URL as the plugin. Keep port 40555 free while signing in. Restart Claude Code, open `/mcp`, choose `commonquant-public` and approve only `publications.read`. To remove the setting, run `claude mcp remove --scope user commonquant-public`.
+
+Try “Read a recent CommonQuant market idea. Show its date, a source link and one limitation.” See the [public tool reference](https://commonquant.ai/docs/public-research-mcp.md). For personal research, use the [Claude connector](https://claude.ai/directory/commonquant).
 
 On earlier Claude Code versions, run `claude plugin marketplace add Replikate-Labs/commonquant-plugins` once. Then run `claude plugin install commonquant@commonquant` for connected research or `claude plugin install commonquant-research@commonquant` for public research. To update, run `claude plugin marketplace update commonquant` followed by `claude plugin update` with the same plugin name and `@commonquant` suffix.
 
@@ -75,6 +79,38 @@ codex mcp list
 Approve only `filings.read` on CommonQuant. Leave port 40555 free until sign-in finishes. Start a new session and ask “Which sectors can I compare?” Then try “Compare annual revenue for two Energy companies. Show fiscal years, currencies and SEC sources.”
 
 To remove this plugin, run `codex plugin remove commonquant-filings@commonquant`. You can also [revoke the connection](https://commonquant.ai/settings/connected-assistants).
+
+## Hermes Agent
+
+Hermes can manage sign-in itself. This setup uses the [portable plugin](./plugins/commonquant) and requires Hermes 1.1.1 or later with MCP support. If you already use [the local CLI adapter](./plugins/commonquant-agent), keep one installation.
+
+1. Run `hermes config path`. In that profile’s configuration, add the following server under `mcp_servers`. Merge into any existing section. The client ID is public. Leave passwords and tokens out of the file.
+
+```yaml
+mcp_servers:
+  commonquant:
+    url: https://commonquant.ai/mcp
+    trust: untrusted
+    auth: oauth
+    oauth:
+      flow: device
+      client_id: commonquant-agent
+      scope: mcp.read
+```
+
+2. Review the source, then run these commands in a private terminal.
+
+```sh
+hermes plugins install 'Replikate-Labs/commonquant-plugins#plugins/commonquant' --enable
+hermes mcp login commonquant --flow device
+hermes mcp test commonquant
+```
+
+3. During login, check the address is [commonquant.ai/device](https://commonquant.ai/device) and enter the short code there. Review the requested access. Start a new session and ask “Read one published CommonQuant idea and cite a dated source.” Hermes may report that it skipped a duplicate server. Your profile supplies the OAuth settings for the single connection.
+
+The example asks for `mcp.read` only. It cannot access your portfolio, spend credits or create a run. For private simulations, check [sandbox availability](https://commonquant.ai/agent-sandbox), sign out, change the scope to `mcp.read sandbox.read sandbox.manage` and sign in again. Review the permissions before approving. A simulation uses virtual cash.
+
+Use `hermes mcp logout commonquant` and [revoke access](https://commonquant.ai/settings/connected-assistants) to disconnect. To remove the plugin, use `hermes plugins uninstall commonquant` and remove only its entry from your profile.
 
 ## Standalone agent skills
 

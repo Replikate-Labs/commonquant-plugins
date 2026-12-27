@@ -4,17 +4,20 @@ Use Claude to check a market story against the public evidence or compare compan
 
 ## Install and connect
 
-In Claude Code, install the plugin with the following command.
+In Claude or Cowork, [open CommonQuant Research](https://claude.ai/customize/plugins/id/b3281cbc-4852-4cdc-9198-f72b776c24a4%40anthropic-plugin-directory?via=directory), install it and connect your account. Approve only `publications.read`.
 
-```text
-/plugin install commonquant-research --marketplace Replikate-Labs/commonquant-plugins
+In Claude Code 2.1.292 or later, run these commands in a terminal. The second sets the [fixed callback port](https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port) for your user account on this computer. Claude Code uses that setting for the same server URL.
+
+```sh
+claude plugin install commonquant-research --marketplace Replikate-Labs/commonquant-plugins
+claude mcp add --scope user --transport http --callback-port 40555 commonquant-public https://commonquant.ai/mcp/public
 ```
 
 1. Restart Claude Code and open `/mcp`.
 2. Choose the CommonQuant Research server at `https://commonquant.ai/mcp/public` and authenticate. Keep local port 40555 free during sign-in.
 3. Sign in on CommonQuant and approve only `publications.read`. Return to Claude and try one question below.
 
-If you used an earlier installation, update it and reconnect. Never paste a password, code or token in chat. You can [review or revoke access](https://commonquant.ai/settings/connected-assistants) at any time.
+Already installed the plugin? Run just the second command if your user configuration lacks the server. To remove that setting, run `claude mcp remove --scope user commonquant-public`. You can [review or revoke access](https://commonquant.ai/settings/connected-assistants) at any time. Never paste a password, code or token in chat.
 
 ## Try it
 

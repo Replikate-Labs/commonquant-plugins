@@ -38,9 +38,35 @@ test('marketplace entries resolve to their declared bundle and fixed host', () =
       const [server] = Object.values(claude ? mcp : mcp.mcpServers)
       const suffix = {'commonquant':'', 'commonquant-filings':'/filings', 'commonquant-research':'/public'}[pkg.name]
       assert.equal(server.url, 'https://commonquant.ai/mcp' + suffix)
-      if (claude) assert.equal(server.oauth.callbackPort,40555)
+      if (claude && pkg.name === 'commonquant') assert.equal(server.oauth.callbackPort,40555)
     }
   }
+})
+test('the Claude directory keeps its accepted server and Claude Code configures the callback locally', () => {
+  const root = 'plugins/commonquant-research'
+  const url = 'https://commonquant.ai/mcp/public'
+  assert.deepEqual(json(root+'/.mcp.json'), {'commonquant-public':{type:'http',url}})
+  for (const guide of ['README.md',root+'/README.md']) {
+    assert.ok(read(guide).includes('claude mcp add --scope user --transport http --callback-port 40555 commonquant-public '+url))
+    assert.ok(read(guide).includes('claude mcp remove --scope user commonquant-public'))
+  }
+})
+test('Hermes device authorization starts with read-only access to the declared remote', () => {
+  const guide = read('README.md').split('## Hermes Agent\n')[1].split('\n## ')[0]
+  const {name,version} = json('plugins/commonquant/plugin.json')
+  const {url} = json('plugins/commonquant/mcp.json').mcpServers[name]
+  assert.ok(version)
+  assert.ok(guide.includes(`hermes plugins install 'Replikate-Labs/commonquant-plugins#plugins/${name}' --enable`))
+  assert.ok(guide.includes('hermes mcp login '+name+' --flow device'))
+  assert.equal(guide.split('```yaml\n')[1].split('\n```')[0], `mcp_servers:
+  ${name}:
+    url: ${url}
+    trust: untrusted
+    auth: oauth
+    oauth:
+      flow: device
+      client_id: commonquant-agent
+      scope: mcp.read`)
 })
 test('Hermes and OpenClaw load the same CLI executable and instructions as documented', () => {
   const dir = 'plugins/commonquant-agent'
