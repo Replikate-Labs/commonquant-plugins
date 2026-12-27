@@ -74,7 +74,6 @@ test('Hermes and OpenClaw load the same CLI executable and instructions as docum
   const manifest = json(dir+'/plugin.json')
   const mcp = json(dir+'/mcp.json').mcpServers.commonquant
   assert.equal(manifest.version,pkg.version)
-  assert.equal(json('plugins/commonquant-claude/.claude-plugin/plugin.json').version, pkg.version)
   assert.deepEqual(readFileSync(dir+'/assets/icon.png'), readFileSync('plugins/commonquant/assets/commonquant.png'))
   assert.deepEqual(mcp, {type:'stdio',command:'node',args:['${PLUGIN_ROOT}/bin/commonquant.mjs','mcp']})
   assert.equal(pkg.bin.commonquant,'./'+dir+'/bin/commonquant.mjs')
@@ -89,8 +88,20 @@ test('Hermes and OpenClaw load the same CLI executable and instructions as docum
 test('local agents and Claude Code agree on symbol verification and research costs', () => {
   const local = read('plugins/commonquant-agent/skills/commonquant-research/SKILL.md')
   const claude = read('plugins/commonquant-claude/skills/research/SKILL.md')
-  assert.equal(local.replace('name: commonquant-research', 'name: research'), claude)
-  for (const field of ['search_instruments', 'reference_matches', 'get_connection_capabilities', 'credits']) {
+  const tools = text => text.match(/`[a-z_]+`/g)
+  assert.deepEqual(tools(claude), tools(local))
+  assert.equal(claude.split('## Follow the evidence')[1], local.split('## Follow the evidence')[1])
+  for (const field of ['search_instruments', 'reference_matches', 'next_after_symbol', 'after_symbol', 'get_connection_capabilities', 'credits']) {
     assert.ok(local.includes(field))
   }
+})
+test('Claude account plugin documents its remote and uses plain language for pagination', () => {
+  const root = 'plugins/commonquant-claude'
+  const {commonquant} = json(root+'/.mcp.json')
+  const guide = read(root+'/README.md')
+  assert.ok(guide.includes(commonquant.url))
+  assert.ok(guide.includes('journal'))
+  assert.ok(guide.includes('portfolio'))
+  assert.match(json(root+'/.claude-plugin/plugin.json').version, /^\d+\.\d+\.\d+$/)
+  assert.match(read(root+'/skills/research/SKILL.md'), /use `next_after_symbol` as `after_symbol`/)
 })

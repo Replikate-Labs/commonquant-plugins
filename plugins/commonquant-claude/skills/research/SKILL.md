@@ -15,8 +15,8 @@ tokens and brokerage credentials out of chat.
 Use `search_instruments` for an ambiguous name, exchange or ticker. The search
 also matches words inside company names. For example, “SPY” can match Krispy
 Kreme before the SPY fund. Compare the exact symbol, listing and asset class.
-If more than one listing is plausible, ask the user to choose. To see more,
-pass `next_after_symbol` as `after_symbol` without changing the filters.
+If more than one listing is plausible, ask the user to choose. For the next
+page, use `next_after_symbol` as `after_symbol` without changing the filters.
 
 - Use `instruments` for verified CommonQuant research pages.
   An archived page can have limited history.
