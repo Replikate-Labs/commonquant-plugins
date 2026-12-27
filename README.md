@@ -9,8 +9,11 @@ Use your own assistant to check a published market idea, compare sources and tes
 | Codex | [Account plugin](#codex--connected-research) or [Company Filings](#codex--company-filings) |
 | Claude Code | [Account plugin](./plugins/commonquant-claude) or [published research only](./plugins/commonquant-research) |
 | Hermes Agent, OpenClaw, other agents and CLI | [Install and sign in](./plugins/commonquant-agent) |
+| Other MCP clients | Search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/ai.commonquant%2Fstock-research/versions/latest) for `ai.commonquant/stock-research`, or use `https://commonquant.ai/mcp` with Streamable HTTP and OAuth. |
 
 This is Replikate Labs' publisher-maintained marketplace. A direct install is separate from provider directory review. Pick one connection per server. All tool calls require sign-in with a CommonQuant account (18+). [Compare connection options](https://commonquant.ai/connect).
+
+Check the [registry entry](./server.json) against the [live server card](https://commonquant.ai/.well-known/mcp/server-card.json) before connecting. Ask the assistant to list its available CommonQuant tools first. Existing connections keep their approved permissions.
 
 ## Claude Code · Connected research
 

@@ -5,6 +5,15 @@ import { join } from 'node:path'
 
 const read = path => readFileSync(path, 'utf8')
 const json = path => JSON.parse(read(path))
+test('MCP registry metadata points to the same account server as the plugins', () => {
+  const registry = json('server.json')
+  const account = json('plugins/commonquant/mcp.json').mcpServers.commonquant
+  assert.equal(registry.name, 'ai.commonquant/stock-research')
+  assert.equal(registry.websiteUrl, 'https://commonquant.ai/connect')
+  assert.match(registry.version, /^\d+\.\d+\.\d+$/)
+  assert.ok(registry.description.length <= 100)
+  assert.deepEqual(registry.remotes, [{type:'streamable-http',url:account.url}])
+})
 test('marketplace entries resolve to their declared bundle and fixed host', () => {
   for (const claude of [true, false]) {
     const market = json(claude ? '.claude-plugin/marketplace.json' : '.agents/plugins/marketplace.json')
