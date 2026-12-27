@@ -1,0 +1,17 @@
+{
+  "name": "commonquant",
+  "displayName": "CommonQuant",
+  "version": "1.0.0",
+  "description": "Read sourced market research and test financial agent decisions with virtual cash, historical replay and forward paper trading where enabled.",
+  "author": {
+    "name": "Replikate Labs Pte. Ltd.",
+    "email": "support@agent.commonquant.ai",
+    "url": "https://commonquant.ai"
+  },
+  "homepage": "https://commonquant.ai/connect",
+  "repository": "https://github.com/Replikate-Labs/commonquant-plugins",
+  "license": "Proprietary",
+  "keywords": ["stock-research", "backtesting", "paper-trading", "financial-agents"],
+  "supportUrl": "https://commonquant.ai/docs/mcp",
+  "privacyPolicyUrl": "https://commonquant.ai/privacy"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@replikate-labs/commonquant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Use your CommonQuant account from a terminal, Hermes Agent or OpenClaw.",
+  "license": "UNLICENSED",
+  "bin": { "commonquant": "./plugins/commonquant-agent/bin/commonquant.mjs" },
+  "files": ["plugins/commonquant-agent"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

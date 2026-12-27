@@ -6,6 +6,12 @@
   },
   "plugins": [
     {
+      "name": "commonquant",
+      "source": "./plugins/commonquant-claude",
+      "description": "Connect a CommonQuant account to research markets and test financial agent decisions in a private trading sandbox where available.",
+      "category": "finance"
+    },
+    {
       "name": "commonquant-research",
       "source": "./plugins/commonquant-research",
       "description": "Sign in to CommonQuant to check a published market idea against its sources or compare historical filings.",
@@ -13,6 +19,6 @@
     }
   ],
   "metadata": {
-    "description": "Read public stock research and check source evidence with CommonQuant."
+    "description": "Connect CommonQuant for research and virtual trading experiments, or choose published research only."
   }
 }

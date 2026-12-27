@@ -1,0 +1,7 @@
+{
+  "commonquant": {
+    "type": "http",
+    "url": "https://commonquant.ai/mcp",
+    "oauth": { "callbackPort": 40555 }
+  }
+}

@@ -1,6 +1,25 @@
 # CommonQuant plugins
 
-Check a market idea against the original evidence. Ask for publication dates, links and one reason to question the conclusion. [Use a connector in a browser](https://commonquant.ai/connect) or install a plugin below.
+Use your own assistant to check a published market idea, compare sources and test a decision with virtual cash where available. CommonQuant handles research and simulation. It cannot access a broker or place a real order.
+
+| Host | Start here |
+| --- | --- |
+| Claude | [CommonQuant community connector](https://claude.ai/directory/commonquant) or [published research plugin](https://claude.ai/customize/plugins/id/b3281cbc-4852-4cdc-9198-f72b776c24a4%40anthropic-plugin-directory?via=directory) |
+| ChatGPT | [Custom MCP setup on the web](https://commonquant.ai/connect/setup?platform=chatgpt) for eligible workspaces |
+| Codex | [Account plugin](#codex--connected-research) or [Company Filings](#codex--company-filings) |
+| Claude Code | [Account plugin](./plugins/commonquant-claude) or [published research only](./plugins/commonquant-research) |
+| Hermes Agent, OpenClaw, other agents and CLI | [Install and sign in](./plugins/commonquant-agent) |
+
+This is Replikate Labs' publisher-maintained marketplace. A direct install is separate from provider directory review. Pick one connection per server. All tool calls require sign-in with a CommonQuant account (18+). [Compare connection options](https://commonquant.ai/connect).
+
+## Claude Code · Connected research
+
+```sh
+claude plugin marketplace add Replikate-Labs/commonquant-plugins
+claude plugin install commonquant@commonquant
+```
+
+Restart Claude Code. Use `/mcp` to connect CommonQuant in your browser. Keep port 40555 available. If the marketplace is already installed, run `claude plugin marketplace update commonquant` in place of the first command. Try “Check what CommonQuant can do here. Start no research.” [Permissions and simulation guide](./plugins/commonquant-claude).
 
 ## Claude Code · Public research
 

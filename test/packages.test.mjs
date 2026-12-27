@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+
+const read = path => readFileSync(path, 'utf8')
+const json = path => JSON.parse(read(path))
+test('marketplace entries resolve to their declared bundle and fixed host', () => {
+  for (const claude of [true, false]) {
+    const market = json(claude ? '.claude-plugin/marketplace.json' : '.agents/plugins/marketplace.json')
+    assert.equal(market.name, 'commonquant')
+    assert.equal(new Set(market.plugins.map(p=>p.name)).size, market.plugins.length)
+    for (const plugin of market.plugins) {
+      const root = claude ? plugin.source : plugin.source.path
+      const pkg = json(join(root, claude ? '.claude-plugin/plugin.json' : 'plugin.json'))
+      assert.equal(pkg.name, plugin.name)
+      const mcp = json(join(root, claude ? '.mcp.json' : 'mcp.json'))
+      const [server] = Object.values(claude ? mcp : mcp.mcpServers)
+      const suffix = {'commonquant':'', 'commonquant-filings':'/filings', 'commonquant-research':'/public'}[pkg.name]
+      assert.equal(server.url, 'https://commonquant.ai/mcp' + suffix)
+      if (claude) assert.equal(server.oauth.callbackPort,40555)
+    }
+  }
+})
+test('Hermes and OpenClaw load the same CLI executable and instructions as documented', () => {
+  const dir = 'plugins/commonquant-agent'
+  const pkg = json('package.json')
+  const manifest = json(dir+'/plugin.json')
+  const mcp = json(dir+'/mcp.json').mcpServers.commonquant
+  assert.equal(manifest.version,pkg.version)
+  assert.deepEqual(mcp, {type:'stdio',command:'node',args:['${PLUGIN_ROOT}/bin/commonquant.mjs','mcp']})
+  assert.equal(pkg.bin.commonquant,'./'+dir+'/bin/commonquant.mjs')
+  assert.ok(statSync(pkg.bin.commonquant).isFile())
+  const skill=read(dir+'/skills/trading-sandbox/SKILL.md')
+  const claude=read('plugins/commonquant-claude/skills/sandbox/SKILL.md')
+  assert.equal(skill.slice(skill.indexOf('1. Ask')),claude.slice(claude.indexOf('1. Ask')))
+  for (const name of ['start_agent_sandbox','list_agent_sandboxes','get_agent_sandbox','record_sandbox_decision','sync_paper_trading','stop_agent_sandbox']) {
+    assert.ok(skill.includes(name))
+  }
+})
