@@ -11,7 +11,8 @@ Review the [source](https://github.com/Replikate-Labs/commonquant-plugins).
 Install the CLI with npm from the publisher's production branch.
 
 ```sh
-npm install -g --ignore-scripts https://github.com/Replikate-Labs/commonquant-plugins/archive/refs/heads/production.tar.gz
+curl -fL https://github.com/Replikate-Labs/commonquant-plugins/archive/refs/heads/production.tar.gz -o commonquant-plugins.tar.gz
+npm install -g --ignore-scripts ./commonquant-plugins.tar.gz
 commonquant login
 commonquant status
 commonquant tools
