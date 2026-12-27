@@ -46,10 +46,16 @@ test('the Claude directory keeps its accepted server and Claude Code configures 
   const root = 'plugins/commonquant-research'
   const url = 'https://commonquant.ai/mcp/public'
   assert.deepEqual(json(root+'/.mcp.json'), {'commonquant-public':{type:'http',url}})
-  for (const guide of ['README.md',root+'/README.md']) {
-    assert.ok(read(guide).includes('claude mcp add --scope user --transport http --callback-port 40555 commonquant-public '+url))
-    assert.ok(read(guide).includes('claude mcp remove --scope user commonquant-public'))
+  const setup = read('README.md')
+  assert.ok(setup.includes('claude mcp add --scope user --transport http --callback-port 40555 commonquant-public '+url))
+  assert.ok(setup.includes('claude mcp remove --scope user commonquant-public'))
+  // The directory supplies install controls. Keep shell commands and raw
+  // addresses in the publisher guide, outside this read-only skill.
+  for (const file of ['README.md','skills/research/SKILL.md']) {
+    assert.doesNotMatch(read(root+'/'+file), /https?:\/\/|```|claude (plugin|mcp) /)
+    assert.match(read(root+'/'+file), /sign in/i)
   }
+  assert.equal(json(root+'/.claude-plugin/plugin.json').privacyPolicyUrl, 'https://commonquant.ai/privacy')
 })
 test('Hermes device authorization starts with read-only access to the declared remote', () => {
   const guide = read('README.md').split('## Hermes Agent\n')[1].split('\n## ')[0]
