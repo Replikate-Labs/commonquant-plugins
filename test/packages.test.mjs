@@ -18,11 +18,22 @@ test('marketplace entries resolve to their declared bundle and fixed host', () =
   for (const claude of [true, false]) {
     const market = json(claude ? '.claude-plugin/marketplace.json' : '.agents/plugins/marketplace.json')
     assert.equal(market.name, 'commonquant')
+    if (!claude) {
+      assert.equal(market.interface.displayName, 'CommonQuant by Replikate Labs')
+      assert.ok(read('README.md').includes(market.interface.displayName))
+    }
     assert.equal(new Set(market.plugins.map(p=>p.name)).size, market.plugins.length)
     for (const plugin of market.plugins) {
       const root = claude ? plugin.source : plugin.source.path
       const pkg = json(join(root, claude ? '.claude-plugin/plugin.json' : 'plugin.json'))
       assert.equal(pkg.name, plugin.name)
+      if (!claude) {
+        assert.equal(plugin.source.source, 'local')
+        assert.equal(root, './plugins/'+plugin.name)
+        assert.deepEqual(plugin.policy, {installation:'AVAILABLE',authentication:'ON_INSTALL'})
+        assert.equal(plugin.category, 'Finance')
+        assert.equal(pkg.extensions['com.openai'].interface.displayName, plugin.name === 'commonquant' ? 'CommonQuant' : 'CommonQuant Company Filings')
+      }
       const mcp = json(join(root, claude ? '.mcp.json' : 'mcp.json'))
       const [server] = Object.values(claude ? mcp : mcp.mcpServers)
       const suffix = {'commonquant':'', 'commonquant-filings':'/filings', 'commonquant-research':'/public'}[pkg.name]

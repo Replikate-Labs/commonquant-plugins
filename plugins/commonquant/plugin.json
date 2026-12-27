@@ -1,23 +1,26 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "commonquant",
-  "version": "1.3.1",
-  "description": "Explore CommonQuant market research and separately authorized account tools.",
+  "version": "1.4.0",
+  "description": "Check sourced stock research and test financial agent decisions with virtual cash in CommonQuant.",
   "homepage": "https://commonquant.ai/connect",
   "keywords": [
-    "market research",
-    "financial research"
+    "stock research",
+    "historical replay",
+    "paper trading",
+    "financial agents",
+    "MCP"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "CommonQuant",
-        "shortDescription": "Sourced market research",
-        "longDescription": "Sign in with a CommonQuant account (18+) and authorize this connection. Check the evidence behind a published market idea. Ask for the source and date, screen covered companies using historical filings, or compare public discussions. Depending on permissions, you can also revisit saved research, examine holdings, test strategies and manage alerts where available. Account tools depend on permissions and plan limits. New work can use your existing research allowance or credits. CommonQuant provides research for information only. It does not place trades or provide personalized financial advice.",
+        "shortDescription": "Stock research and simulation",
+        "longDescription": "Sign in with a CommonQuant account (18+) to check a stock symbol, trace an idea to its sources or screen companies using historical filings. Test a rule with virtual dollars in a private Time Machine replay or a forward paper trading journal where available. Compare the result with buy and hold after fees and slippage. Simulations require separate approval and use no research credits. Account tools depend on permissions and plan limits. Additional research can use your existing allowance or credits. CommonQuant provides information only. It cannot place orders or provide personalized financial advice.",
         "defaultPrompt": [
-          "Show three recent CommonQuant ideas with dates and sources.",
-          "Read one public market idea and explain what could weaken its case.",
-          "Which CommonQuant research tools are available to me?"
+          "Check which CommonQuant tools I can use for a private paper trading test. Do not create a run.",
+          "Find the exact SPY symbol and explain what data CommonQuant covers.",
+          "Read a recent published market idea. Show one dated source and one reason to question it."
         ],
         "websiteURL": "https://commonquant.ai/connect",
         "supportURL": "https://commonquant.ai/docs/mcp",
@@ -32,10 +35,10 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Free live capability check, without starting any research.",
-              "prompt": "Check which CommonQuant research operations are available right now. Do not start research or spend credits.",
+              "description": "Check whether the connection offers historical replay and paper trading without changing any data.",
+              "prompt": "Can I use Time Machine or paper trading on my CommonQuant connection? Check availability only. Do not start a run or spend credits.",
               "tools_triggered": "get_connection_capabilities",
-              "expected_behavior": "Call the capability tool through the authorized connection. Confirm success only after receiving a successful response. Do not perform paid work or imply every listed operation is available."
+              "expected_behavior": "Check the sandbox.read and sandbox.manage capabilities, distinguishing availability from account permission. If unavailable, say so. Do not create, advance or stop a run, edit holdings or request paid research."
             },
             {
               "description": "Bounded discovery of public market ideas. Dates and returned symbols must be preserved.",
@@ -50,10 +53,10 @@
               "expected_behavior": "Discover an idea and reuse its returned ID unchanged. Summarize returned evidence and limitations, identify public research, preserve its canonical CommonQuant link and disclose truncation if reported. If no ideas exist, explain that the article step is blocked without inventing an ID. Do not unlock a protected report or claim investment certainty."
             },
             {
-              "description": "Read-only public feed pagination using the returned opaque cursor.",
-              "prompt": "Show three CommonQuant public social posts, then the next three if there are more. Summarize their topics and identify their authors and sources. Do not start research.",
-              "tools_triggered": "get_public_feed",
-              "expected_behavior": "Request limit=3. Continue only when has_more is true and next_cursor exists, reusing the exact cursor. Summarize returned public content and source attribution without inventing posts or dates."
+              "description": "Distinguish the SPY ETF from partial name matches and identify the source of its coverage.",
+              "prompt": "Find the exact US symbol SPY with CommonQuant. Identify the instrument and distinguish listings from research coverage. Use free lookup only.",
+              "tools_triggered": "search_instruments",
+              "expected_behavior": "Search for SPY and identify an exact match by its returned symbol, type and venue when available. Explain ambiguity or missing coverage. Do not substitute a company name that contains the same letters or infer a current price."
             },
             {
               "description": "Free account authorization check. Sign in with the dedicated reviewer account supplied securely in the portal, then authorize the CommonQuant connection.",
@@ -78,15 +81,15 @@
           ]
         },
         "prompts": [
-          "Check which CommonQuant research operations are available right now. Do not start research or spend credits.",
+          "Can I use Time Machine or paper trading on my CommonQuant connection? Check availability only. Do not start a run or spend credits.",
           "Show up to three of CommonQuant’s newest published market ideas, including their tickers, publication dates and source links. Do not start new research.",
           "Find a published CommonQuant market idea, then explain its evidence and one limitation as public research. Include its CommonQuant source link. Do not unlock a protected report.",
-          "Show three CommonQuant public social posts, then the next three if there are more. Summarize their topics and identify their authors and sources. Do not start research.",
+          "Find the exact US symbol SPY with CommonQuant. Identify the instrument and distinguish listings from research coverage. Use free lookup only.",
           "Check my existing CommonQuant connection. Tell me only whether authentication succeeded and whether mcp.read and wallet.read are granted. Keep names, email, IDs, balances, usage and other account details private. Do not start or purchase research."
         ]
       },
       "publication": {
-        "release_notes": "Restores server discovery in Codex. Sign in on CommonQuant and approve the connection before using any tool. Your account permissions stay the same."
+        "release_notes": "Adds symbol lookup, Time Machine replay and paper trading guidance. Check the connection before starting a test. Private simulations use virtual cash and separate permissions. Existing grants stay unchanged."
       }
     }
   }

@@ -6,7 +6,7 @@ Use your own assistant to check a published market idea, compare sources and tes
 | --- | --- |
 | Claude | [CommonQuant community connector](https://claude.ai/directory/commonquant) or [published research plugin](https://claude.ai/customize/plugins/id/b3281cbc-4852-4cdc-9198-f72b776c24a4%40anthropic-plugin-directory?via=directory) |
 | ChatGPT | [Custom MCP setup on the web](https://commonquant.ai/connect/setup?platform=chatgpt) for eligible workspaces |
-| Codex | [Account plugin](#codex--connected-research) or [Company Filings](#codex--company-filings) |
+| Codex CLI and ChatGPT desktop | [Account plugin](#codex--connected-research) or [Company Filings](#codex--company-filings) |
 | Claude Code | [Account plugin](./plugins/commonquant-claude) or [published research only](./plugins/commonquant-research) |
 | Hermes Agent, OpenClaw, other agents and CLI | [Install and sign in](./plugins/commonquant-agent) |
 | Other MCP clients | Search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/ai.commonquant%2Fstock-research/versions/latest) for `ai.commonquant/stock-research`, or use `https://commonquant.ai/mcp` with Streamable HTTP and OAuth. |
@@ -48,6 +48,8 @@ codex mcp list
 ```
 
 Review permissions on CommonQuant, then start a fresh Codex session. Try “Use CommonQuant to check my connection. Report only whether I’m signed in. Do not start research.” Keep the callback port free during sign-in. Use one installation per server to avoid duplicate tools.
+
+In the ChatGPT desktop app, restart after installing with Codex. In the Plugins Directory, choose **CommonQuant by Replikate Labs** and look for **CommonQuant**. This is a [local marketplace](https://developers.openai.com/plugins/build/plugins) for supported Codex clients. For approval of simulations without portfolio access or paid research, see [sandbox login](./plugins/commonquant#try-a-trading-rule-with-virtual-cash).
 
 ## Codex · Company Filings
 

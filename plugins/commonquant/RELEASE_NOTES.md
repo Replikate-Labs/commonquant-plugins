@@ -1,3 +1,7 @@
+# 1.4.0
+
+Adds symbol lookup, Time Machine replay and paper trading guidance. Check the connection before starting a test. Private simulations use virtual cash and separate permissions. Existing grants stay unchanged.
+
 # 1.3.1
 
 Restores server discovery in Codex. Sign in on CommonQuant and approve the connection before using any tool. Your account permissions stay the same.
