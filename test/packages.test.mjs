@@ -37,6 +37,8 @@ test('Hermes and OpenClaw load the same CLI executable and instructions as docum
   const manifest = json(dir+'/plugin.json')
   const mcp = json(dir+'/mcp.json').mcpServers.commonquant
   assert.equal(manifest.version,pkg.version)
+  assert.equal(json('plugins/commonquant-claude/.claude-plugin/plugin.json').version, pkg.version)
+  assert.deepEqual(readFileSync(dir+'/assets/icon.png'), readFileSync('plugins/commonquant/assets/commonquant.png'))
   assert.deepEqual(mcp, {type:'stdio',command:'node',args:['${PLUGIN_ROOT}/bin/commonquant.mjs','mcp']})
   assert.equal(pkg.bin.commonquant,'./'+dir+'/bin/commonquant.mjs')
   assert.ok(statSync(pkg.bin.commonquant).isFile())
@@ -45,5 +47,13 @@ test('Hermes and OpenClaw load the same CLI executable and instructions as docum
   assert.equal(skill.slice(skill.indexOf('1. Ask')),claude.slice(claude.indexOf('1. Ask')))
   for (const name of ['start_agent_sandbox','list_agent_sandboxes','get_agent_sandbox','record_sandbox_decision','sync_paper_trading','stop_agent_sandbox']) {
     assert.ok(skill.includes(name))
+  }
+})
+test('local agents and Claude Code agree on symbol verification and research costs', () => {
+  const local = read('plugins/commonquant-agent/skills/commonquant-research/SKILL.md')
+  const claude = read('plugins/commonquant-claude/skills/research/SKILL.md')
+  assert.equal(local.replace('name: commonquant-research', 'name: research'), claude)
+  for (const field of ['search_instruments', 'reference_matches', 'get_connection_capabilities', 'credits']) {
+    assert.ok(local.includes(field))
   }
 })

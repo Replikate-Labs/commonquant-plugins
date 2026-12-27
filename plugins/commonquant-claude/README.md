@@ -14,6 +14,12 @@ permissions on CommonQuant with your own account (18+). Leave local port
 40555 free for sign-in. If you already use the CommonQuant account server,
 keep one connection to avoid duplicate tools.
 
+Try `/commonquant:research` with “Look up SPY. Which result has the exact
+symbol? Keep directory matches separate. Use only the free symbol search.”
+The [worked example](https://commonquant.ai/blog/check-stock-symbols-in-chatgpt)
+shows why a name match can be misleading. Use `/commonquant:sandbox` for a
+simulation after checking the permissions below.
+
 First ask “Check which CommonQuant operations are available. Start no research.”
 Then ask “Show me the original source and publication date for one market idea.”
 When the sandbox is available and authorized, try “Help me test a rule on SPY

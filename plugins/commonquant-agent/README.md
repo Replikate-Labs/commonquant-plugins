@@ -1,7 +1,7 @@
 # CommonQuant for Hermes Agent, OpenClaw and the terminal
 
 Use your own assistant to check a published market idea or try a trading rule
-with virtual cash. The plugin includes a skill and a local MCP adapter. It
+with virtual cash. The plugin includes research and simulation skills and a local MCP adapter. It
 sends requests to the CommonQuant account server over HTTPS. No brokerage or
 live orders. Requires Node.js 22+ and a CommonQuant account (18+).
 
@@ -16,6 +16,7 @@ npm install -g --ignore-scripts ./commonquant-plugins.tar.gz
 commonquant login
 commonquant status
 commonquant tools
+commonquant call search_instruments '{"query":"SPY","limit":3}'
 commonquant call list_market_ideas '{"limit":3}'
 ```
 
@@ -75,6 +76,14 @@ Run `commonquant mcp` as a local command. Use the following server entry.
 ```json
 { "mcpServers": { "commonquant": { "command": "commonquant", "args": ["mcp"] } } }
 ```
+
+## Check a symbol
+
+Ask “Use CommonQuant to look up SPY. Check the exact symbol, show any
+directory-only matches separately and tell me whether you checked a price.”
+The search can also match names containing those letters. It uses no credits
+or action units. Neither a listing nor a research page confirms a live price.
+See the [worked example](https://commonquant.ai/blog/check-stock-symbols-in-chatgpt).
 
 ## Test an agent
 

@@ -1,7 +1,7 @@
 {
   "name": "commonquant",
   "displayName": "CommonQuant",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Read sourced market research and test financial agent decisions with virtual cash, historical replay and forward paper trading where enabled.",
   "author": {
     "name": "Replikate Labs Pte. Ltd.",

@@ -1,10 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "commonquant-agent",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Check sourced market ideas and test an agent's decisions with historical replay or forward paper trading, where enabled. Requires a CommonQuant account (18+) and local sign-in.",
   "homepage": "https://commonquant.ai/connect",
+  "repository": "https://github.com/Replikate-Labs/commonquant-plugins",
   "author": { "name": "Replikate Labs Pte. Ltd.", "url": "https://commonquant.ai" },
   "license": "Proprietary",
-  "keywords": ["financial research", "historical replay", "paper trading"]
+  "keywords": ["stock research", "MCP", "trading sandbox", "historical replay", "paper trading"]
 }
