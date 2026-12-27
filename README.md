@@ -5,11 +5,12 @@ Use your own assistant to check a published market idea, compare sources and tes
 | Host | Start here |
 | --- | --- |
 | Claude | [CommonQuant community connector](https://claude.ai/directory/commonquant) or [published research plugin](https://claude.ai/customize/plugins/id/b3281cbc-4852-4cdc-9198-f72b776c24a4%40anthropic-plugin-directory?via=directory) |
-| ChatGPT | [Custom MCP setup on the web](https://commonquant.ai/connect/setup?platform=chatgpt) for eligible workspaces |
+| ChatGPT | [Custom MCP setup on the web](https://commonquant.ai/connect/setup?platform=chatgpt) or [import for a team](#chatgpt-workspaces) in eligible workspaces |
 | Codex CLI and ChatGPT desktop | [Account plugin](#codex--connected-research) or [Company Filings](#codex--company-filings) |
-| Claude Code | [Account plugin](./plugins/commonquant-claude) or [published research only](./plugins/commonquant-research) |
+| Claude Code | [Account plugin](#claude-code--connected-research) or [published research only](#claude-code--public-research) |
 | Hermes Agent, OpenClaw, other agents and CLI | [Install and sign in](./plugins/commonquant-agent) |
 | Other MCP clients | Search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/ai.commonquant%2Fstock-research/versions/latest) for `ai.commonquant/stock-research`, or use `https://commonquant.ai/mcp` with Streamable HTTP and OAuth. |
+| Already connected | [Add just the trading sandbox or research skill](#standalone-agent-skills) |
 
 This is Replikate Labs' publisher-maintained marketplace. A direct install is separate from provider directory review. Pick one connection per server. All tool calls require sign-in with a CommonQuant account (18+). [Compare connection options](https://commonquant.ai/connect).
 
@@ -17,24 +18,31 @@ Check the [registry entry](./server.json) against the [live server card](https:/
 
 ## Claude Code · Connected research
 
+With Claude Code 2.1.292 or later, [install in one command](https://code.claude.com/docs/en/discover-plugins#add-a-marketplace-and-install-in-one-command).
+
 ```sh
-claude plugin marketplace add Replikate-Labs/commonquant-plugins
-claude plugin install commonquant@commonquant
+claude plugin install commonquant --marketplace Replikate-Labs/commonquant-plugins
 ```
 
-Restart Claude Code. Use `/mcp` to connect CommonQuant in your browser. Keep port 40555 available. If the marketplace is already installed, run `claude plugin marketplace update commonquant` in place of the first command. Try “Check what CommonQuant can do here. Start no research.” [Permissions and simulation guide](./plugins/commonquant-claude).
+Restart Claude Code. Use `/mcp` to connect CommonQuant in your browser. Keep port 40555 available. Try “Check what CommonQuant can do here. Start no research.” [Permissions and simulation guide](./plugins/commonquant-claude).
 
 ## Claude Code · Public research
 
 The [CommonQuant Research plugin](./plugins/commonquant-research) adds a research skill and four read-only tools. Sign in with a free CommonQuant account (18+) and approve read-only access to published research. The address is `https://commonquant.ai/mcp/public`. This connection cannot spend credits, see balances or read your portfolio.
 
 ```sh
-claude plugin marketplace add Replikate-Labs/commonquant-plugins
-claude plugin install commonquant-research@commonquant
-claude mcp list
+claude plugin install commonquant-research --marketplace Replikate-Labs/commonquant-plugins
 ```
 
 Restart Claude Code. Open `/mcp`, choose the CommonQuant server and authenticate in the browser. Keep port 40555 free while signing in. Earlier installations need to reconnect. Try “Read a recent CommonQuant market idea. Show its date, a source link and one limitation.” See the [public tool reference](https://commonquant.ai/docs/public-research-mcp.md). For personal research, use the [Claude connector](https://claude.ai/directory/commonquant).
+
+On earlier Claude Code versions, run `claude plugin marketplace add Replikate-Labs/commonquant-plugins` once. Then run `claude plugin install commonquant@commonquant` for connected research or `claude plugin install commonquant-research@commonquant` for public research. To update, run `claude plugin marketplace update commonquant` followed by `claude plugin update` with the same plugin name and `@commonquant` suffix.
+
+## ChatGPT workspaces
+
+Workspace admins with [marketplace imports](https://learn.chatgpt.com/docs/enterprise/plugin-management) can open **Admin → Plugins → Add → Import marketplace**. Enter `https://github.com/Replikate-Labs/commonquant-plugins` as the source. Leave **Path** empty. Choose `production` for updates or pin a reviewed commit. Review each imported plugin and set its installation policy.
+
+ChatGPT may mark an imported MCP plugin **Desktop only**. For web access, use [custom MCP setup](https://commonquant.ai/connect/setup?platform=chatgpt) where available. Each person approves their own account connection.
 
 ## Codex · Connected research
 
@@ -67,6 +75,17 @@ codex mcp list
 Approve only `filings.read` on CommonQuant. Leave port 40555 free until sign-in finishes. Start a new session and ask “Which sectors can I compare?” Then try “Compare annual revenue for two Energy companies. Show fiscal years, currencies and SEC sources.”
 
 To remove this plugin, run `codex plugin remove commonquant-filings@commonquant`. You can also [revoke the connection](https://commonquant.ai/settings/connected-assistants).
+
+## Standalone agent skills
+
+If your agent already connects to CommonQuant over MCP, you can add [trading sandbox instructions](https://commonquant.ai/.well-known/agent-skills/commonquant-trading-sandbox/SKILL.md) for historical replay and paper trading. First list the available skills. The second command installs one into the current project for Codex.
+
+```sh
+npx --yes skills@1.12.2 add https://commonquant.ai --list
+npx --yes skills@1.12.2 add https://commonquant.ai --skill commonquant-trading-sandbox --agent codex --yes
+```
+
+For market research, choose `commonquant-market-research` instead. Skills provide instructions only. They cannot sign in, grant permissions or enable tools. Check [sandbox availability](https://commonquant.ai/agent-sandbox) before starting a simulation.
 
 ## Privacy and controls
 
