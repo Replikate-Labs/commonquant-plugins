@@ -86,6 +86,37 @@ test('Hermes device authorization starts with read-only access to the declared r
       client_id: commonquant-agent
       scope: mcp.read`)
 })
+test('both Hermes installs request client approval for the actual MCP server', () => {
+  for (const name of ['commonquant', 'commonquant-agent']) {
+    const root = 'plugins/'+name
+    const {servers} = json(root+'/plugin.json').extensions['com.nousresearch.hermes']
+    assert.deepEqual(Object.keys(servers), Object.keys(json(root+'/mcp.json').mcpServers))
+    assert.equal(servers.commonquant.trust, 'untrusted')
+  }
+  const {commonquant} = json('plugins/commonquant/plugin.json').extensions['com.nousresearch.hermes'].servers
+  assert.deepEqual(commonquant.costs, {
+    get_ticker_research: [0,100], read_advanced_analysis: [0,100], unlock_advanced_analysis: [0,100],
+    start_deep_research: [0,50], create_options_prediction: [0,100], generate_strategy: [0,3000],
+  })
+})
+test('Hermes skills require a choice of provider and disclose the operator and credit use', () => {
+  for (const skill of ['commonquant/skills/commonquant-market-research',
+    'commonquant-agent/skills/commonquant-research', 'commonquant-agent/skills/trading-sandbox']) {
+    const description = read('plugins/'+skill+'/SKILL.md').match(/^description: (.+)$/m)[1]
+    assert.match(description, /^Use only when the user requests CommonQuant or has chosen it/)
+    assert.match(description, /Replikate Labs/)
+    assert.match(description, /credits/)
+    assert.ok(description.length <= 1024)
+  }
+})
+test('the five account review prompts name only basic research tools', () => {
+  const {review} = json('plugins/commonquant/plugin.json').extensions['com.openai']
+  const cases = review.test_cases.positive
+  assert.equal(cases.length, 5)
+  assert.deepEqual(review.prompts, cases.map(item => item.prompt))
+  assert.deepEqual(new Set(cases.flatMap(item => item.tools_triggered.split(', '))),
+    new Set(['get_connection_capabilities','list_market_ideas','get_market_idea','search_instruments','discover_market_opportunities']))
+})
 test('Hermes and OpenClaw load the same CLI executable and instructions as documented', () => {
   const dir = 'plugins/commonquant-agent'
   const pkg = json('package.json')

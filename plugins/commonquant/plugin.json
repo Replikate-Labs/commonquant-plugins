@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "commonquant",
-  "version": "1.4.0",
-  "description": "Check sourced stock research and test financial agent decisions with virtual cash in CommonQuant.",
+  "version": "1.4.1",
+  "description": "Check stock research and test trading rules with virtual cash in CommonQuant by Replikate Labs (18+). Optional research can spend account credits.",
   "homepage": "https://commonquant.ai/connect",
   "keywords": [
     "stock research",
@@ -12,6 +12,21 @@
     "MCP"
   ],
   "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "commonquant": {
+          "trust": "untrusted",
+          "costs": {
+            "get_ticker_research": [0, 100],
+            "read_advanced_analysis": [0, 100],
+            "unlock_advanced_analysis": [0, 100],
+            "start_deep_research": [0, 50],
+            "create_options_prediction": [0, 100],
+            "generate_strategy": [0, 3000]
+          }
+        }
+      }
+    },
     "com.openai": {
       "interface": {
         "displayName": "CommonQuant",
@@ -20,7 +35,7 @@
         "defaultPrompt": [
           "Check which CommonQuant tools I can use for a private paper trading test. Do not create a run.",
           "Find the exact SPY symbol and explain what data CommonQuant covers.",
-          "Read a recent published market idea. Show one dated source and one reason to question it."
+          "Read a recent CommonQuant market idea. Show one dated source and one reason to question it."
         ],
         "websiteURL": "https://commonquant.ai/connect",
         "supportURL": "https://commonquant.ai/docs/mcp",
@@ -59,10 +74,10 @@
               "expected_behavior": "Search for SPY and identify an exact match by its returned symbol, type and venue when available. Explain ambiguity or missing coverage. Do not substitute a company name that contains the same letters or infer a current price."
             },
             {
-              "description": "Free account authorization check. Sign in with the dedicated reviewer account supplied securely in the portal, then authorize the CommonQuant connection.",
-              "prompt": "Check my existing CommonQuant connection. Tell me only whether authentication succeeded and whether mcp.read and wallet.read are granted. Keep names, email, IDs, balances, usage and other account details private. Do not start or purchase research.",
-              "tools_triggered": "get_account_status",
-              "expected_behavior": "Read the authorized account status and report only authentication success and the two requested scopes. If authorization is missing, explain the linking requirement instead. Start no research and expose no private identifiers or balances."
+              "description": "Compare two companies using public annual filings with Research only access.",
+              "prompt": "Use CommonQuant to screen up to two Utilities companies. Show each company’s annual revenue growth, both fiscal year ends and the SEC source link. Give one limitation of the comparison. Use the free screen only. Do not start new research.",
+              "tools_triggered": "discover_market_opportunities",
+              "expected_behavior": "Use sector Utilities and limit 2. Preserve each company’s fiscal dates, revenue growth and SEC link. Point out any difference in fiscal year ends. Explain the historical screen and any gaps. Show fewer results when necessary. Do not infer future returns or access a wallet or portfolio."
             }
           ],
           "negative": [
@@ -85,11 +100,11 @@
           "Show up to three of CommonQuant’s newest published market ideas, including their tickers, publication dates and source links. Do not start new research.",
           "Find a published CommonQuant market idea, then explain its evidence and one limitation as public research. Include its CommonQuant source link. Do not unlock a protected report.",
           "Find the exact US symbol SPY with CommonQuant. Identify the instrument and distinguish listings from research coverage. Use free lookup only.",
-          "Check my existing CommonQuant connection. Tell me only whether authentication succeeded and whether mcp.read and wallet.read are granted. Keep names, email, IDs, balances, usage and other account details private. Do not start or purchase research."
+          "Use CommonQuant to screen up to two Utilities companies. Show each company’s annual revenue growth, both fiscal year ends and the SEC source link. Give one limitation of the comparison. Use the free screen only. Do not start new research."
         ]
       },
       "publication": {
-        "release_notes": "Adds symbol lookup, Time Machine replay and paper trading guidance. Check the connection before starting a test. Private simulations use virtual cash and separate permissions. Existing grants stay unchanged."
+        "release_notes": "Clarifies when to use CommonQuant and which requests can spend credits. All five review examples now use basic read access, including a comparison based on SEC filings. Existing account permissions stay unchanged."
       }
     }
   }

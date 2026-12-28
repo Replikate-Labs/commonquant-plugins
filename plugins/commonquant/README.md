@@ -1,6 +1,8 @@
 # CommonQuant
 
-Version **1.4.0** connects a compatible host to the CommonQuant research server at `https://commonquant.ai/mcp`. Sign in with a CommonQuant account (18+) and authorize the connection before using any tool. The skill helps an assistant find published ideas, cite the evidence and describe limitations. Additional tools can use the permissions you grant on CommonQuant.
+Version **1.4.1** connects a compatible host to the CommonQuant research server at `https://commonquant.ai/mcp`. Sign in with a CommonQuant account (18+) and authorize the connection before using any tool. The skill helps an assistant find published ideas, cite the evidence and describe limitations. Additional tools can use the permissions you grant on CommonQuant.
+
+For [Hermes Agent](https://github.com/Replikate-Labs/commonquant-plugins#hermes-agent), start with read access. The plugin requests approval before tool use and includes estimated credit ranges for six tools. Use the current quote and receipt to check the actual cost. Your Hermes settings and remembered approvals can affect which prompts you see.
 
 ## Install in Codex
 

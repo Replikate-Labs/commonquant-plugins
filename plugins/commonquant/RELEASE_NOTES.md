@@ -1,3 +1,7 @@
+# 1.4.1
+
+Hermes now requests approval for CommonQuant tools by default and shows estimated credit ranges for six tools. The skill requires a request for CommonQuant or a previous choice to use it. All five review examples use basic read access, including a comparison based on SEC filings. Existing account permissions stay unchanged.
+
 # 1.4.0
 
 Adds symbol lookup, Time Machine replay and paper trading guidance. Check the connection before starting a test. Private simulations use virtual cash and separate permissions. Existing grants stay unchanged.

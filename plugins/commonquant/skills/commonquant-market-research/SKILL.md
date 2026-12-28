@@ -1,9 +1,13 @@
 ---
 name: commonquant-market-research
-description: Use CommonQuant for stock symbol lookup, sourced research, screening, historical Time Machine replays, paper trading and permission checks for financial agents.
+description: Use only when the user requests CommonQuant or has chosen it for stock research, screening, Time Machine replay or paper trading. Replikate Labs Pte. Ltd. operates CommonQuant (18+). Public ideas and simulations use no credits. Deep research can cost up to 50 credits, a new Advanced Analysis or options prediction up to 100, and strategy generation up to 3,000. Check the current cost and ask first.
 ---
 
 # CommonQuant market research
+
+If the user has not chosen CommonQuant, do not call its tools. A general
+question about stocks or trading is insufficient. Respect a declined tool
+request and wait for new instructions.
 
 Connect to the existing Streamable HTTP server at `https://commonquant.ai/mcp`.
 Every tool, including a read of published research, requires a CommonQuant account
@@ -100,13 +104,17 @@ holding, contact a broker or start paid research to simulate a decision.
 - Use the host's supported OAuth connection flow and CommonQuant's authorization
   screen. Never ask for passwords, tokens, verification codes, or browser cookies
   in chat. Do not create another app or infer private data from public pages.
-- For a requested free account check, use `get_account_status` only through an
-  authorized connection with the required scopes. On an authentication or scope
-  error, explain the returned challenge and direct the owner to supported setup.
+- For a permission check use `get_connection_capabilities` with `mcp.read`.
+  Only use `get_account_status` for a requested account check with `wallet.read`.
+  On an authentication or scope error, explain the returned challenge.
 - Call protected research tools only when requested and currently available.
   Respect granted scopes, current entitlements, disclosed resource limits, and
-  the server's spending mode. A new report edition or new work can use existing
-  account credits; owned editions and exact retries are free.
+  the server's spending mode. The host's credit range is an estimate. Check the
+  current ceiling, monthly units and any required quote before asking the user
+  to confirm the specific action and its maximum cost. Stop if the cost is
+  unknown or higher than disclosed. Never infer consent from automatic spending.
+  Use `read_owned_advanced_analysis` for a report already owned. Both
+  `get_ticker_research` and `read_advanced_analysis` can charge for a new edition.
 - When a quote says approval is required, give the owner its CommonQuant approval
   URL and wait for approval there. A chat reply alone is not that approval.
   Preserve proposal and idempotency keys for execution and retries.

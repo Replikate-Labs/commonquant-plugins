@@ -1,11 +1,12 @@
 ---
 name: commonquant-research
-description: Use CommonQuant to identify stock symbols, check dated market ideas and their sources, or screen companies from historical filings. Keep directory matches separate from verified research coverage.
+description: Use only when the user requests CommonQuant or has chosen it for symbol lookup, published ideas or company screening. Replikate Labs Pte. Ltd. operates CommonQuant (18+). These reads use no credits. Separately authorized deep research can cost up to 50 credits, a new Advanced Analysis or options prediction up to 100, and strategy generation up to 3,000. Check the current cost and ask first.
 ---
 
 # Check a CommonQuant research claim
 
-Use the connected CommonQuant tools. The host may prefix their names.
+Use the connected CommonQuant tools only for the requested task. If the user
+declines a tool call, stop. The host may prefix tool names.
 A CommonQuant account (18+) and approved access are required. If there is no
 connection, point to https://commonquant.ai/connect. Keep passwords, codes,
 tokens and brokerage credentials out of chat.

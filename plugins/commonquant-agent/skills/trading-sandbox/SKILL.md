@@ -1,6 +1,6 @@
 ---
 name: trading-sandbox
-description: Test a financial agent's decision in CommonQuant Time Machine or a forward paper trading journal. Compare against buy and hold after costs. Use when someone wants to replay a market date, test trading rules or review a virtual position.
+description: Use only when the user requests CommonQuant or has chosen it to replay a trading rule in Time Machine or keep a forward paper trading journal. Replikate Labs Pte. Ltd. operates CommonQuant (18+). These simulations use virtual cash and cost zero credits. Do not start separate research that could spend credits.
 ---
 
 # Test one decision

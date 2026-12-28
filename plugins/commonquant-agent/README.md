@@ -37,7 +37,7 @@ you intend the agent to use. Some additional research tools use credits.
 
 ### Hermes Agent
 
-Use a version that supports Agent Plugins v1. Review the source before enabling.
+Use Hermes 1.1.1 or later. Review the source before enabling.
 
 ```sh
 hermes plugins install Replikate-Labs/commonquant-plugins#plugins/commonquant-agent --enable
@@ -45,7 +45,12 @@ hermes plugins list
 ```
 
 Start a new session. Look for the trading-sandbox skill and the CommonQuant
-tools. To remove the package, use `hermes plugins uninstall commonquant-agent`.
+tools. The plugin asks Hermes for approval before tool use by default.
+Choose a one-time approval for a single request. A remembered approval or a
+local override can suppress prompts. The CLI filters the list by your access.
+For credit estimates in Hermes prompts, use the [direct connection](https://github.com/Replikate-Labs/commonquant-plugins#hermes-agent)
+instead of the CLI plugin. Keep one installation. To remove this package,
+use `hermes plugins uninstall commonquant-agent`.
 
 ### OpenClaw
 

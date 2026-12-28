@@ -90,6 +90,8 @@ To remove this plugin, run `codex plugin remove commonquant-filings@commonquant`
 
 Hermes can manage sign-in itself. This setup uses the [portable plugin](./plugins/commonquant) and requires Hermes 1.1.1 or later with MCP support. If you already use [the local CLI adapter](./plugins/commonquant-agent), keep one installation.
 
+The direct plugin asks Hermes for approval by default, including for reads. Choose **Once** to approve a single call. Prior approvals or an explicit trust override in your profile can suppress later prompts. For an existing unpinned install, run `hermes plugins update commonquant` and start a new session.
+
 1. Run `hermes config path`. In that profile’s configuration, add the following server under `mcp_servers`. Merge into any existing section. The client ID is public. Leave passwords and tokens out of the file.
 
 ```yaml
@@ -115,6 +117,8 @@ hermes mcp test commonquant
 3. During login, check the address is [commonquant.ai/device](https://commonquant.ai/device) and enter the short code there. Review the requested access. Start a new session and ask “Read one published CommonQuant idea and cite a dated source.” Hermes may report that it skipped a duplicate server. Your profile supplies the OAuth settings for the single connection.
 
 The example asks for `mcp.read` only. It cannot access your portfolio, spend credits or create a run. For private simulations, check [sandbox availability](https://commonquant.ai/agent-sandbox), sign out, change the scope to `mcp.read sandbox.read sandbox.manage` and sign in again. Review the permissions before approving. A simulation uses virtual cash.
+
+With additional permissions, six tools can spend credits. Hermes shows the estimates bundled with the direct plugin. Even `get_ticker_research` and `read_advanced_analysis` can charge for a new report. Check the current [usage rules](https://commonquant.ai/connect/details#usage) and quote before approving. A Hermes confirmation cannot replace separate approval on CommonQuant when required.
 
 Use `hermes mcp logout commonquant` and [revoke access](https://commonquant.ai/settings/connected-assistants) to disconnect. To remove the plugin, use `hermes plugins uninstall commonquant` and remove only its entry from your profile.
 
