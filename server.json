@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.commonquant/stock-research",
   "title": "CommonQuant",
-  "description": "Research US stocks, compare sources and backtest strategies with a CommonQuant account (18+).",
-  "version": "1.6.0",
+  "description": "Stock research, historical replay and paper trading for AI agents. CommonQuant login required (18+).",
+  "version": "1.6.1",
   "websiteUrl": "https://commonquant.ai/connect",
   "remotes": [
     {
