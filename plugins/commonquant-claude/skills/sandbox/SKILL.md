@@ -5,6 +5,10 @@ description: Test a financial agent's decision in CommonQuant Time Machine or a 
 
 # Test one decision
 
+Not financial advice. Test the user's stated rule with virtual cash.
+Do not recommend a real position, trade or allocation for the user.
+Include this disclaimer in the user's language when reporting results.
+
 Use the CommonQuant MCP tools through the installed host. The tool name may
 have a host prefix. A free CommonQuant account (18+) and permission are required.
 Use /mcp in Claude Code to sign in on CommonQuant. Never request passwords, codes,

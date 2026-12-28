@@ -19,6 +19,8 @@ Check the [registry entry](./server.json) against the [live server card](https:/
 
 ## Claude Code · Connected research
 
+Not financial advice. Use the research and sandbox skills to check evidence and test your own rules with virtual cash.
+
 With Claude Code 2.1.292 or later, [install in one command](https://code.claude.com/docs/en/discover-plugins#add-a-marketplace-and-install-in-one-command).
 
 ```sh
@@ -26,6 +28,8 @@ claude plugin install commonquant --marketplace Replikate-Labs/commonquant-plugi
 ```
 
 Restart Claude Code. Use `/mcp` to connect CommonQuant in your browser. Keep port 40555 available. Try “Check what CommonQuant can do here. Start no research.” [Permissions and simulation guide](./plugins/commonquant-claude).
+
+To disconnect, [revoke access](https://commonquant.ai/settings/connected-assistants). To remove the plugin, run `claude plugin uninstall commonquant@commonquant`.
 
 ## Claude Code · Public research
 

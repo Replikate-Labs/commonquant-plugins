@@ -5,6 +5,11 @@ description: Use CommonQuant to identify stock symbols, check dated market ideas
 
 # Check a CommonQuant research claim
 
+Not financial advice. Give dated evidence, uncertainties and alternative
+explanations. Do not recommend what the user should buy, sell or hold.
+When discussing a personal investment decision, include this disclaimer
+in the user's language and offer a neutral comparison of the evidence.
+
 Use the connected CommonQuant tools. The host may prefix their names.
 A CommonQuant account (18+) and approved access are required. If there is no
 connection, point to https://commonquant.ai/connect. Keep passwords, codes,

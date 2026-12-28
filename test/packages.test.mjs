@@ -111,3 +111,18 @@ test('Claude account plugin documents its remote and uses plain language for pag
   assert.match(json(root+'/.claude-plugin/plugin.json').version, /^\d+\.\d+\.\d+$/)
   assert.match(read(root+'/skills/research/SKILL.md'), /use `next_after_symbol` as `after_symbol`/)
 })
+test('Claude discloses the advice boundary in its listing, guide and both skills', () => {
+  const root = 'plugins/commonquant-claude'
+  const manifest = json(root+'/.claude-plugin/plugin.json')
+  const listing = json('.claude-plugin/marketplace.json').plugins.find(p => p.name === manifest.name)
+  const guide = read(root+'/README.md')
+  assert.equal(listing.description, manifest.description)
+  assert.match(manifest.description, /Not financial advice\./)
+  assert.match(guide, /^Not financial advice\./m)
+  assert.doesNotMatch(guide, /```|claude (plugin|mcp) /)
+  for (const name of ['research', 'sandbox']) {
+    const skill = read(root+'/skills/'+name+'/SKILL.md')
+    assert.match(skill, /^Not financial advice\./m)
+    assert.match(skill, /Do not recommend/)
+  }
+})

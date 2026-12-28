@@ -1,5 +1,8 @@
 # CommonQuant for Claude
 
+Not financial advice. CommonQuant provides educational research and virtual
+simulations. It does not recommend what you should buy, sell or hold.
+
 Check the sources behind a market idea. Where the sandbox is available, replay
 a decision on a past date or follow it in a paper account as new prices arrive.
 CommonQuant cannot connect to a broker or place live orders.
@@ -10,14 +13,8 @@ Install the plugin, connect CommonQuant and review the permissions in your
 browser. Sign in with your own CommonQuant account (18+). Keep one connection
 if you already use the CommonQuant account server.
 
-In Claude Code 2.1.292 or later, you can install from the publisher in a terminal.
-
-```sh
-claude plugin install commonquant --marketplace Replikate-Labs/commonquant-plugins
-```
-
-Restart Claude Code. Open `/mcp`, select CommonQuant and leave local port
-40555 free for sign-in.
+In Claude Code, follow the publisher’s setup guide. Restart Claude Code,
+open `/mcp`, select CommonQuant and leave local port 40555 free for sign-in.
 
 ## Try the two skills
 
@@ -54,7 +51,6 @@ and taxes. Published prices can change. Results are for research and do not
 predict returns. New research may consume credits. Check terms before approving
 work. To limit access to published research, install `commonquant-research`
 instead. You can [revoke the grant](https://commonquant.ai/settings/connected-assistants)
-at any time. To remove a publisher installation in Claude Code, run
-`claude plugin uninstall commonquant@commonquant`.
+at any time. You can also remove the plugin in Claude’s plugin manager.
 
 [Setup](https://commonquant.ai/connect) · [Privacy](https://commonquant.ai/privacy) · [Terms](https://commonquant.ai/terms)

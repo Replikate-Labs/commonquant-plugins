@@ -8,7 +8,7 @@
     {
       "name": "commonquant",
       "source": "./plugins/commonquant-claude",
-      "description": "Connect a CommonQuant account to research markets and test financial agent decisions in a private trading sandbox where available.",
+      "description": "Check stock research and sources. Test rules with virtual cash in historical replay and paper trading where available. Not financial advice.",
       "category": "finance"
     },
     {
