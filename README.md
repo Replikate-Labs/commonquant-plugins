@@ -4,7 +4,7 @@ Use your own assistant to check a published market idea, compare sources and tes
 
 | Host | Start here |
 | --- | --- |
-| Claude | [CommonQuant community connector](https://claude.ai/directory/commonquant) or [published research plugin](https://claude.ai/customize/plugins/id/b3281cbc-4852-4cdc-9198-f72b776c24a4%40anthropic-plugin-directory?via=directory) |
+| Claude and Cowork | [CommonQuant](https://claude.ai/customize/plugins/id/035b5bae-a706-4c7a-9aa1-4bc4a3f44e56%40anthropic-plugin-directory?via=directory) for research and sandbox skills, or [CommonQuant Research](https://claude.ai/customize/plugins/id/b3281cbc-4852-4cdc-9198-f72b776c24a4%40anthropic-plugin-directory?via=directory) for published research only |
 | ChatGPT | [Custom MCP setup on the web](https://commonquant.ai/connect/setup?platform=chatgpt) or [import for a team](#chatgpt-workspaces) in eligible workspaces |
 | Codex CLI and ChatGPT desktop | [Account plugin](#codex--connected-research) or [Company Filings](#codex--company-filings) |
 | Claude Code | [Account plugin](#claude-code--connected-research) or [published research only](#claude-code--public-research) |
@@ -13,7 +13,9 @@ Use your own assistant to check a published market idea, compare sources and tes
 | Other MCP clients | Search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/ai.commonquant%2Fstock-research/versions/latest) for `ai.commonquant/stock-research`, or use `https://commonquant.ai/mcp` with Streamable HTTP and OAuth. |
 | Already connected | [Add just the trading sandbox or research skill](#standalone-agent-skills) |
 
-This is Replikate Labs' publisher-maintained marketplace. A direct install is separate from provider directory review. Pick one connection per server. All tool calls require sign-in with a CommonQuant account (18+). [Compare connection options](https://commonquant.ai/connect).
+Both plugins are listed as Community in Claude’s directory. The [standalone CommonQuant connector](https://claude.ai/directory/commonquant) provides the same account tools as the CommonQuant plugin, without the skills. Choose one to avoid duplicate tools.
+
+Replikate Labs maintains this marketplace. All tool calls require sign-in with a CommonQuant account (18+). [Compare connection options](https://commonquant.ai/connect).
 
 Check the [registry entry](./server.json) against the [live server card](https://commonquant.ai/.well-known/mcp/server-card.json) before connecting. Ask the assistant to list its available CommonQuant tools first. Existing connections keep their approved permissions.
 

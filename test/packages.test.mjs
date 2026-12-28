@@ -42,6 +42,18 @@ test('marketplace entries resolve to their declared bundle and fixed host', () =
     }
   }
 })
+test('the publisher guide links the two Claude plugins and the standalone connector separately', () => {
+  const guide = read('README.md')
+  const directory = 'https://claude.ai/customize/plugins/id/'
+  const suffix = '%40anthropic-plugin-directory?via=directory'
+  for (const [label,id] of [
+    ['CommonQuant','035b5bae-a706-4c7a-9aa1-4bc4a3f44e56'],
+    ['CommonQuant Research','b3281cbc-4852-4cdc-9198-f72b776c24a4'],
+  ]) {
+    assert.ok(guide.includes('['+label+']('+directory+id+suffix+')'), label)
+  }
+  assert.ok(guide.includes('(https://claude.ai/directory/commonquant)'))
+})
 test('the Claude directory keeps its accepted server and Claude Code configures the callback locally', () => {
   const root = 'plugins/commonquant-research'
   const url = 'https://commonquant.ai/mcp/public'
