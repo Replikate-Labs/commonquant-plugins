@@ -19,6 +19,8 @@ Replikate Labs maintains this marketplace. All tool calls require sign-in with a
 
 Check the [registry entry](./server.json) against the [live server card](https://commonquant.ai/.well-known/mcp/server-card.json) before connecting. Ask the assistant to list its available CommonQuant tools first. Existing connections keep their approved permissions.
 
+For the CLI and agents that use it, run `commonquant status` after sign-in. Version 1.1.2 checks the local permissions against the server. If they differ, [review your connections](https://commonquant.ai/settings/connected-assistants) before trying a tool again.
+
 ## Claude Code · Connected research
 
 Not financial advice. Use the research and sandbox skills to check evidence and test your own rules with virtual cash.

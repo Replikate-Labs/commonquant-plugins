@@ -128,8 +128,74 @@ test('stateless MCP forwards one confirmed call, preserves keys and refuses redi
     assert.equal(init.headers.authorization,'Bearer cqa_fixture')
     assert.equal(init.redirect,'error')
     assert.deepEqual(JSON.parse(init.body), message)
-    return json({jsonrpc:'2.0',id:'same',result:{structuredContent:{version:2}}})
+    return json({jsonrpc:'2.0',id:'same',result:{content:[{type:'text',text:'{"version":2}'}],structuredContent:{version:2}}})
   })
   assert.equal((await request(message, {access:grant.access_token})).result.structuredContent.version,2)
   assert.equal(count,1)
+})
+
+test('empty or conflicting tool replies never look successful or trigger a second call', async t => {
+  const rpc = {jsonrpc:'2.0', id:1, method:'tools/call', params:{name:'record_sandbox_decision',arguments:{}}}
+  const session = {access:grant.access_token,scope:requestedScopes(['--sandbox'])}
+  const content = [{type:'text',text:'{"version":2}'}]
+  const error = {code:-32602, message:'Check the arguments'}
+  const invalid = [
+    {result:{}}, {result:[]}, {result:'ok'}, {result:{content:[]}},
+    {result:{content:[{type:'text',text:2}]}}, {result:{content:[...content,null]}},
+    {result:{content,isError:'false'}}, {result:{content,structuredContent:[]}},
+    {result:{content,structuredContent:{version:2},isError:true}},
+    {error,result:{content}}, {error:{code:'invalid'}}, {},
+  ]
+  let reply, calls = 0
+  t.mock.method(globalThis,'fetch',async () => {
+    calls++
+    return json({jsonrpc:'2.0', id:1, ...reply})
+  })
+  for (const item of invalid) {
+    reply = item
+    await assert.rejects(request(rpc,session), /Invalid MCP/, JSON.stringify(item))
+  }
+  assert.equal(calls,invalid.length)
+  reply = {error}
+  assert.deepEqual((await request(rpc,session)).error,error)
+  reply = {result:{content,isError:false}}
+  assert.deepEqual((await request(rpc,session)).result,reply.result)
+})
+
+test('only a matching live grant confirms the local connection, regardless of scope order', async t => {
+  const rpc = {jsonrpc:'2.0', id:1, method:'tools/call', params:{name:'get_connection_capabilities',arguments:{}}}
+  const session = {access:grant.access_token,scope:requestedScopes(['--sandbox'])}
+  let approved_scopes
+  t.mock.method(globalThis,'fetch',async () => {
+    const payload = {approved_scopes}
+    const content = [{type:'text',text:JSON.stringify(payload)}]
+    return json({jsonrpc:'2.0', id:1, result:{content,structuredContent:payload}})
+  })
+  const expected = session.scope.split(' ')
+  for (const scopes of [undefined, 'mcp.read', ['mcp.read'], [...expected,'wallet.read'], ['mcp.read','sandbox.read','sandbox.read']]) {
+    approved_scopes = scopes
+    await assert.rejects(request(rpc,session), /Connected assistants/)
+  }
+  approved_scopes = [...expected].reverse()
+  assert.deepEqual((await request(rpc,session)).result.structuredContent.approved_scopes,approved_scopes)
+})
+
+test('stdio preserves a denied call and its challenge but hides a malformed reply', async t => {
+  const denied = {isError:true, content:[{type:'text',text:'Permission required'}], _meta:{'mcp/www_authenticate':['Bearer']}}
+  const output = []
+  const rpc = id => JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',params:{name:'get_agent_sandbox',arguments:{}}})
+  const auth = {session:async()=>({access:grant.access_token,scope:'mcp.read'})}
+  let calls = 0
+  t.mock.method(globalThis,'fetch',async () => {
+    calls++
+    if (calls === 3) return json({error:'private diagnostic'},403)
+    return json({jsonrpc:'2.0',id:calls,result:calls === 1 ? denied : {detail:'private diagnostic'}})
+  })
+  await stdio(Readable.from([[1,2,3].map(rpc).join('\n')]),{write:s=>output.push(JSON.parse(s))},auth)
+  assert.equal(calls,3)
+  assert.equal(output.length,3)
+  assert.deepEqual(output[0].result,denied)
+  assert.match(output[1].error.message,/original key/)
+  assert.match(output[2].error.message,/permissions/)
+  assert.doesNotMatch(JSON.stringify(output),/private diagnostic|cqa_fixture/)
 })

@@ -26,6 +26,13 @@ The default permission is `mcp.read`. Use `commonquant tools get_market_idea`
 to inspect an input schema. Use `commonquant call TOOL -` to pass private JSON
 via standard input and keep it out of shell history.
 
+`commonquant status` checks that the permissions saved on this computer match
+the ones CommonQuant reports for this connection. If it can't verify them,
+review [Connected assistants](https://commonquant.ai/settings/connected-assistants).
+An incomplete reply to a change leaves the outcome uncertain. Check the
+current record or journal first. If a retry is needed, keep the original
+inputs and request key.
+
 The CLI and plugin use the same account when run by the same OS user. Tokens
 are stored at `~/.config/commonquant/agent/session.json`, with owner-only permissions
 on macOS and Linux. Use a private OS account. A shared computer or gateway

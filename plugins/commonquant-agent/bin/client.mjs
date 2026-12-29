@@ -18,6 +18,26 @@ export function safeMessage(error) {
   return error instanceof UserError ? error.message : 'Could not verify the CommonQuant response. For a write, check the result before retrying with the original key.'
 }
 
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
+
+function checkToolResult(result, name, session) {
+  // CommonQuant sends text for every tool, with structured data only on success.
+  const { content, structuredContent, isError } = result
+  if (!Array.isArray(content) || !content.length ||
+      !content.every(block => block?.type === 'text' && typeof block.text === 'string' && block.text.trim()) ||
+      (isError !== undefined && typeof isError !== 'boolean') ||
+      (structuredContent !== undefined && (isError || !isObject(structuredContent)))) {
+    throw new Error('Invalid MCP tool result')
+  }
+  if (isError || name !== 'get_connection_capabilities') return
+  const approved = structuredContent?.approved_scopes
+  const expected = session.scope.split(' ')
+  if (!Array.isArray(approved) || !approved.includes('mcp.read') ||
+      approved.length !== expected.length || !expected.every(scope => approved.includes(scope))) {
+    throw new UserError('Could not verify the permissions for this sign-in. Check Connected assistants.')
+  }
+}
+
 export async function request(message, session) {
   if (!session && !discovery.has(message.method)) throw new UserError(setup)
   const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }
@@ -32,8 +52,19 @@ export async function request(message, session) {
   if (!response.ok) throw new Error('MCP request failed')
   if (message.id === undefined) return
   const data = await response.json()
-  if (data.jsonrpc !== '2.0' || data.id !== message.id || (!data.result && !data.error)) throw new Error('Invalid MCP response')
-  if (message.method === 'tools/list' && data.result) data.result.tools = advertised(data.result.tools, session)
+  if (data?.jsonrpc !== '2.0' || data.id !== message.id) throw new Error('Invalid MCP response')
+  if ('error' in data) {
+    if ('result' in data || !Number.isInteger(data.error?.code) || typeof data.error.message !== 'string') {
+      throw new Error('Invalid MCP error')
+    }
+    return data
+  }
+  if (!isObject(data.result)) throw new Error('Invalid MCP result')
+  if (message.method === 'tools/call') checkToolResult(data.result, message.params?.name, session)
+  if (message.method === 'tools/list') {
+    if (!Array.isArray(data.result.tools)) throw new Error('Invalid MCP list')
+    data.result.tools = advertised(data.result.tools, session)
+  }
   return data
 }
 
