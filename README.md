@@ -13,13 +13,22 @@ Use your own assistant to check a published market idea, compare sources and tes
 | Other MCP clients | Search the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/ai.commonquant%2Fstock-research/versions/latest) for `ai.commonquant/stock-research`, or use `https://commonquant.ai/mcp` with Streamable HTTP and OAuth. |
 | Already connected | [Add just the trading sandbox or research skill](#standalone-agent-skills) |
 
-Both plugins are listed as Community in Claude’s directory. The [standalone CommonQuant connector](https://claude.ai/directory/commonquant) provides the same account tools as the CommonQuant plugin, without the skills. Choose one to avoid duplicate tools.
+Both plugins are listed as Community in Claude’s directory. Choose the account plugin or the [standalone CommonQuant connector](https://claude.ai/directory/commonquant) for account access. They use the same server, but clients can show different tools. The plugin adds research and sandbox skills.
 
 Replikate Labs maintains this marketplace. All tool calls require sign-in with a CommonQuant account (18+). [Compare connection options](https://commonquant.ai/connect).
 
-Check the [registry entry](./server.json) against the [live server card](https://commonquant.ai/.well-known/mcp/server-card.json) before connecting. Ask the assistant to list its available CommonQuant tools first. Existing connections keep their approved permissions.
+Check the [registry entry](./server.json) against the [live server card](https://commonquant.ai/.well-known/mcp/server-card.json) before connecting. Existing connections keep their approved permissions.
 
 For the CLI and agents that use it, run `commonquant status` after sign-in. Version 1.1.2 checks the local permissions against the server. If they differ, [review your connections](https://commonquant.ai/settings/connected-assistants) before trying a tool again.
+
+## Check sandbox access
+
+Before a [historical replay or paper trade](https://commonquant.ai/agent-sandbox), try this in a new chat with the account connection.
+
+> Can you see `start_agent_sandbox` and `sync_paper_trading` in your tools? Call only `get_connection_capabilities`. Does `approved_scopes` include `sandbox.read` and `sandbox.manage`? If you can’t check, say so. Do not start a run.
+
+- **Missing tools?** Refresh the client’s tool list and start a new chat.
+- **Missing permissions?** [Review your connection](https://commonquant.ai/settings/connected-assistants). When reconnecting, choose **Sandbox only** if offered. Installing a skill cannot grant access.
 
 ## Claude Code · Connected research
 
